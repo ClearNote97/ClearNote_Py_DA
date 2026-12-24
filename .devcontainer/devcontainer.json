@@ -46,6 +46,7 @@
   // 👤 Usuario por defecto en el contenedor
   "remoteUser": "root",
 
-  // 🐍 Comando para instalar dependencias usando uv, que es un gestor de paquetes moderno y eficiente. Se verifica si existe pyproject.toml o requirements.txt para decidir cómo instalar las dependencias; al final corre scripts/smoke-test.sh (no bloquea).
+  // 🐍 init.sh instala con uv la base y los grupos encendidos en pyproject.toml; al final corre
+  // scripts/smoke-test.sh (no bloquea).
   "postCreateCommand": "bash init.sh"
 }

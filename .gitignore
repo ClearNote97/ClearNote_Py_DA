@@ -6,3 +6,11 @@ __pycache__/
 # sandbox/: la carpeta y su README viajan; el contenido (experimentos) no se versiona
 sandbox/*
 !sandbox/README.md
+
+# Salida del pipeline de ejemplo
+output/ejemplo/
+
+# Cachés de herramientas
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

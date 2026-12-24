@@ -6,11 +6,30 @@ FROM python:3.14.5-slim-bookworm
 # ⚙️ Evita mensajes interactivos durante instalaciones con apt
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 🔧 Dependencias de sistema base (compiladores para paquetes sin wheel + certificados HTTPS)
+# 🔧 Dependencias de sistema base (compiladores para paquetes sin wheel, certificados HTTPS y git)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
+    git \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# 🗄️ Driver ODBC de SQL Server: se instala SOLO si pyproject.toml tiene "mssql" en default-groups.
+# Al encender o apagar ese grupo: Rebuild Container. PostgreSQL y Oracle no necesitan nada aquí.
+# (La clave de Microsoft va por keyring: apt-key ya no existe en Debian 12.)
+COPY pyproject.toml /tmp/pyproject.toml
+RUN set -eu; \
+    if python -c 'import sys, tomllib; g = tomllib.load(open("/tmp/pyproject.toml", "rb"))["tool"]["uv"]["default-groups"]; sys.exit(not (g == "all" or "mssql" in g))'; then \
+        apt-get update; \
+        apt-get install -y --no-install-recommends curl gnupg; \
+        install -d -m 0755 /etc/apt/keyrings; \
+        curl -fsSL https://packages.microsoft.com/keys/microsoft.asc -o /tmp/microsoft.asc; \
+        gpg --dearmor -o /etc/apt/keyrings/microsoft.gpg /tmp/microsoft.asc; \
+        echo "deb [signed-by=/etc/apt/keyrings/microsoft.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" \
+            > /etc/apt/sources.list.d/mssql-release.list; \
+        apt-get update; \
+        ACCEPT_EULA=Y apt-get install -y --no-install-recommends unixodbc-dev msodbcsql17; \
+        rm -rf /var/lib/apt/lists/* /tmp/microsoft.asc; \
+    fi
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 🧰 (OPCIONAL) Paquetes del sistema que han pedido proyectos reales.

@@ -47,6 +47,9 @@ def consolidar_ids_unicos(
             raise KeyError(f"La columna '{col_id}' no existe en uno de los DataFrames")
         unique_ids |= set(df[col_id].dropna().unique())
 
+    if return_as != "set" and len({isinstance(i, str) for i in unique_ids}) > 1:
+        raise TypeError(f"'{col_id}' mezcla texto y números: lee los identificadores como texto")
+
     print(f"✅ Total de IDs únicos consolidados: {len(unique_ids)}")
 
     if return_as == "set":

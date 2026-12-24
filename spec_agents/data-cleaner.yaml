@@ -9,6 +9,7 @@ guardrails:
   - Cubre casos borde y estado vacío; una limpieza no verificada no pasa (principio 2).
 model_hint: balanced
 handoffs:
+  - -> sql-analyst
   - -> stats-analyst
 acceptance: >
   Datos limpios y validados en la capa procesada, con los supuestos de limpieza documentados y reproducibles.

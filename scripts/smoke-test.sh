@@ -16,6 +16,7 @@ pass=0; warn=0; fail=0
 ok() { echo "  ✅ $*"; pass=$((pass + 1)); }
 wa() { echo "  ⚠️  $*"; warn=$((warn + 1)); }
 ko() { echo "  ❌ $*"; fail=$((fail + 1)); }
+env_get() { grep -E "^$1=" "$2" 2>/dev/null | cut -d= -f2- | sed 's/#.*//' | tr -d '[:space:]'; }
 
 # Intérprete: el .venv del proyecto si existe (dentro del contenedor tras uv sync).
 PY=""
@@ -35,10 +36,29 @@ case "$(basename "$PWD")" in
   *) ok "nombre de carpeta válido para el contenedor" ;;
 esac
 
+# Grupos encendidos (default-groups de pyproject.toml) y lo que cada motor necesita.
+if [ -n "$PY" ] && grupos="$("$PY" -c '
+import tomllib
+cfg = tomllib.load(open("pyproject.toml", "rb"))
+g = cfg["tool"]["uv"]["default-groups"]
+print(" ".join(cfg["dependency-groups"] if g == "all" else g))
+' 2>/dev/null)"; then
+  ok "grupos encendidos: ${grupos:-ninguno}"
+  for par in mssql:MSSQL_HOST postgres:PG_HOST oracle:ORACLE_HOST; do
+    [[ " $grupos " == *" ${par%%:*} "* ]] || continue
+    [ -n "$(env_get "${par#*:}" .env)" ] || wa "grupo ${par%%:*}: falta ${par#*:} en .env (cp .env.example .env)"
+  done
+  if [[ " $grupos " == *" mssql "* ]] && [ -f /.dockerenv ] && ! odbcinst -q -d 2>/dev/null | grep -q 'SQL Server'; then
+    ko "grupo mssql sin driver ODBC en la imagen → Rebuild Container"
+  fi
+else
+  wa "no pude leer los grupos de pyproject.toml (se necesita Python 3.11+)"
+fi
+
 # --- 2. Sintaxis ----------------------------------------------------------------
 echo "· Sintaxis"
 bad=0
-for f in scripts/*.sh; do
+for f in init.sh scripts/*.sh; do
   [ -f "$f" ] || continue
   bash -n "$f" 2>/dev/null || { ko "bash: $f"; bad=1; }
 done
@@ -46,7 +66,7 @@ done
 
 if [ -n "$PY" ]; then
   # ast.parse no escribe __pycache__ (py_compile sí).
-  if out="$(find src scripts notebooks -name '*.py' -print0 2>/dev/null | xargs -0 "$PY" -c '
+  if out="$(find src scripts notebooks tests -name '*.py' -print0 2>/dev/null | xargs -0 "$PY" -c '
 import ast, sys
 for f in sys.argv[1:]:
     try:
@@ -62,54 +82,18 @@ else
   wa "sin intérprete Python → se omite la sintaxis"
 fi
 
-# --- 3. Dependencias + src/utils ---------------------------------------------
-# Corre las utilidades REALES sobre un DataFrame mínimo y verifica que no modifiquen
-# el original. Sin las dependencias instaladas (¿aún sin uv sync?) solo avisa.
-echo "· Dependencias y src/utils"
-if [ -n "$PY" ] && "$PY" -c "import pandas" 2>/dev/null; then
-  if missing="$("$PY" -c '
-import importlib.util
-print(" ".join(m for m in ("numpy", "openpyxl", "pyarrow") if importlib.util.find_spec(m) is None))
-' 2>&1)" && [ -z "$missing" ]; then
-    ok "pandas, numpy, openpyxl, pyarrow"
+# --- 3. Pruebas -----------------------------------------------------------------
+# Las pruebas de tests/ corren sin red ni base de datos (las de servidor real se omiten).
+# Sin el entorno instalado (¿aún sin init.sh?) solo avisa.
+echo "· Pruebas"
+if [ -n "$PY" ] && "$PY" -c "import pandas, pytest" 2>/dev/null; then
+  if out="$(env -u PROBAR_SQL PYTHONDONTWRITEBYTECODE=1 "$PY" -m pytest -q -p no:cacheprovider 2>&1)"; then
+    ok "pytest: $(echo "$out" | tail -1)"
   else
-    ko "faltan dependencias: $missing"
-  fi
-
-  if out="$(PYTHONDONTWRITEBYTECODE=1 "$PY" - <<'PY' 2>&1
-import contextlib, io, os, sys
-sys.path.insert(0, os.getcwd())
-import pandas as pd
-from src.utils.clean_whitespace import limpiar_espacios_en_blanco
-from src.utils.format_variables import format_dates, format_int
-from src.utils.index_management import consolidar_ids_unicos
-
-raw = pd.DataFrame({"  Col   A ": ["  x   y ", "", "z"], "n": [1.0, 2.0, None], "f": ["2026-01-05 13:00", None, "2026-02-01 08:30"]})
-snapshot = raw.copy()
-df = limpiar_espacios_en_blanco(raw)
-assert list(df.columns)[0] == "Col A", f"columna: {list(df.columns)}"
-assert df["Col A"].tolist()[0] == "x y", f"celda: {df['Col A'].tolist()}"
-assert len(df) == 3 and pd.isna(df["Col A"].iloc[1]), "'' debe quedar NaN sin borrar la fila (n tiene dato)"
-assert len(limpiar_espacios_en_blanco(pd.DataFrame({"a": ["  "]}))) == 0, "una fila solo con espacios debe eliminarse"
-
-fechas = format_dates(df, ["f"])
-out = format_int(fechas, ["n"])
-assert str(out["n"].dtype) == "Int64", f"n: {out['n'].dtype}"
-assert out["f"].iloc[0] == pd.Timestamp("2026-01-05"), f"f: {out['f'].iloc[0]}"
-intacto = df["f"].iloc[0] == "2026-01-05 13:00" and str(fechas["n"].dtype) == "float64" and raw.equals(snapshot)
-assert intacto, "una utilidad modificó el DataFrame que recibió"
-
-with contextlib.redirect_stdout(io.StringIO()):
-    ids = consolidar_ids_unicos([pd.DataFrame({"ID": [3, 1]}), pd.DataFrame({"ID": [1, 2, None]})], return_as="list")
-assert ids == [1, 2, 3], f"ids: {ids}"
-PY
-  )"; then
-    ok "src/utils: limpieza, fechas, Int64 e IDs (sin tocar el original)"
-  else
-    ko "src/utils roto:"; echo "$out" | tail -1 | sed 's/^/       /'
+    ko "pytest:"; echo "$out" | grep -E '^(FAILED|ERROR)|passed|failed|error' | sed 's/^/       /'
   fi
 else
-  wa "pandas no disponible (¿aún sin uv sync?) → se omiten dependencias y src/utils"
+  wa "entorno sin instalar (corre init.sh dentro del contenedor) → se omiten las pruebas"
 fi
 
 # --- Resumen ----------------------------------------------------------------

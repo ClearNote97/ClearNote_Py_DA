@@ -1,0 +1,55 @@
+[project]
+name = "mi-proyecto"
+version = "0.1.0"
+description = "Análisis de datos en Python"
+readme = "README.md"
+requires-python = ">=3.14"
+# BASE: lo que usa casi cualquier análisis. Lo demás vive en los grupos de abajo.
+dependencies = [
+    "pandas>=3.0",
+    "numpy>=2.3",
+    "pyarrow>=22.0",
+    "openpyxl>=3.1.5",    # Excel .xlsx: lectura y escritura
+    "xlsxwriter>=3.2",    # Excel .xlsx: escritura con formato
+    "fastexcel>=0.16",    # Excel: lectura rápida
+    "xlrd>=2.0.2",        # Excel antiguo (.xls)
+    "python-dotenv>=1.2",
+]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# QUÉ USA ESTE PROYECTO: agrega aquí los nombres de los grupos que necesites.
+#   default-groups = ["dev", "mssql", "viz"]
+# Lo que no esté en la lista NO se instala. Después: `bash init.sh`
+# (con "mssql", además Rebuild Container: el driver ODBC va en la imagen).
+# ─────────────────────────────────────────────────────────────────────────────
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = ["pytest>=9.0", "ruff>=0.15", "ipykernel>=7.0", "ipynbname>=2025.8"]
+
+# Bases de datos (conexión lista en src/db/connection.py)
+mssql = ["sqlalchemy>=2.0", "pyodbc>=5.3"]
+postgres = ["sqlalchemy>=2.0", "psycopg[binary]>=3.3"]
+oracle = ["sqlalchemy>=2.0", "oracledb>=3.4"]
+
+# Análisis y ciencia de datos
+viz = ["matplotlib>=3.10", "seaborn>=0.13"]
+estadistica = ["scipy>=1.16", "statsmodels>=0.14.5"]
+ml = ["scikit-learn>=1.7", "xgboost>=3.0"]    # el más pesado: duplica el entorno
+
+# Datos realistas pero falsos (locale es_CO) para pruebas y demos; nunca datos reales
+sinteticos = ["faker>=38"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+# El contrato se copia idéntico entre proyectos: ruff también formatea los bloques de los .md
+extend-exclude = ["README_AGENTS.md"]
+
+[tool.ruff.lint]
+extend-select = ["I"]

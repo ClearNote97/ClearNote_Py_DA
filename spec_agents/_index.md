@@ -15,12 +15,13 @@ el núcleo de app no aplica. El *cómo* del formato y la materialización está 
 
 ## Familia de datos (el núcleo de esta plantilla) — pipeline por fases
 
-Flujo: **ingesta → limpieza → stats/ML → visualización → reporte** (esta plantilla es **no-SQL**).
+Flujo: **ingesta → (SQL) → limpieza → stats/ML → visualización → reporte.** `sql-analyst` solo entra si el proyecto consulta una base.
 
 | Agente | Fase / rol | `model_hint` | Herramientas |
 |---|---|---|---|
 | [`data-ingestor`](./data-ingestor.yaml) | Adquiere datos a la capa cruda (inmutable). | `balanced` | read, grep, glob, edit, write, bash, web |
 | [`data-cleaner`](./data-cleaner.yaml) | Limpia/normaliza/valida (pandas; `src/utils`). | `balanced` | read, grep, glob, edit, write, bash |
+| [`sql-analyst`](./sql-analyst.yaml) | Escribe y optimiza consultas (`data/sql/`, `src/db`). | `balanced` | read, grep, glob, edit, write, bash |
 | [`stats-analyst`](./stats-analyst.yaml) | EDA, métricas y pruebas estadísticas, con rigor. | `frontier` | read, grep, glob, edit, write, bash |
 | [`ml-engineer`](./ml-engineer.yaml) | Modelado ML reproducible, sin leakage. | `frontier` | read, grep, glob, edit, write, bash |
 | [`viz-specialist`](./viz-specialist.yaml) | Visuales analíticos claros, accesibles y honestos. | `balanced` | read, grep, glob, edit, write, bash |
@@ -39,7 +40,5 @@ Flujo: **ingesta → limpieza → stats/ML → visualización → reporte** (est
 |---|---|---|---|
 | [`test-writer`](./test-writer.yaml) | Tests (test-first): happy + edge + vacío. | `balanced` | read, grep, glob, write, edit, bash |
 | [`code-reviewer`](./code-reviewer.yaml) | Calidad, bugs, performance — gate pre-cierre. | `balanced` | read, grep, glob |
-| [`security-auditor`](./security-auditor.yaml) | Manejo de secretos, privacidad/PII de los datos. | `frontier` | read, grep, glob |
+| [`security-auditor`](./security-auditor.yaml) | Secretos de conexión, privacidad/PII de los datos. | `frontier` | read, grep, glob |
 | [`doc-writer`](./doc-writer.yaml) | Mantener `docs/` y el diccionario de datos en sync. | `balanced` | read, grep, glob, edit, write |
-
-> **Si esta plantilla llegara a consultar un motor SQL**, súmale `sql-analyst` desde `ClearNote_Py_DA_SQL`.

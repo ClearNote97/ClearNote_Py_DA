@@ -23,9 +23,11 @@ def limpiar_espacios_en_blanco(df: pd.DataFrame) -> pd.DataFrame:
 
     # Nombres de columna de tipo texto: colapsar espacios internos y recortar extremos
     df.columns = [
-        re.sub(r"\s+", " ", col).strip() if isinstance(col, str) else col
-        for col in df.columns
+        re.sub(r"\s+", " ", col).strip() if isinstance(col, str) else col for col in df.columns
     ]
+    repetidas = df.columns[df.columns.duplicated()].unique().tolist()
+    if repetidas:
+        raise ValueError(f"Al limpiar los nombres quedan columnas repetidas: {repetidas}")
 
     # Celdas de texto: recortar extremos y colapsar espacios internos
     df = df.replace(r"^\s+|\s+$", "", regex=True)

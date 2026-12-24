@@ -4,3 +4,5 @@ Pruebas con **pytest** que demuestran que algo funciona **antes** de darlo por b
 
 - **Sí se versiona.** Es la puerta entre el tanteo (`sandbox/`) y el entregable (`output/`).
 - Todo bug corregido lleva un test que lo **reproduce antes del fix**; cubrir happy path + edge + caso vacío.
+- Corren sin red ni base de datos: `uv run pytest`. La excepción es `test_sql_real.py`, que se omite salvo que
+  lo pidas (`PROBAR_SQL=mssql`) y usa las credenciales del `.env`.
