@@ -133,7 +133,8 @@ uv run python -m scripts.run_pipeline     # → output/ejemplo/ventas_por_mes.cs
 ```
 
 > **Al empezar lo tuyo**, reemplaza `src/pipelines/main_pipeline.py` y borra `tests/test_pipeline.py`,
-> `tests/test_sql_real.py` y `data/sql/ventas_por_periodo.sql`: son el ejemplo.
+> `tests/test_sql_real.py`, `data/sql/ventas_por_periodo.sql` y el job `todos-los-grupos` de
+> `.github/workflows/pruebas.yml`: son el ejemplo.
 
 ---
 
@@ -200,7 +201,7 @@ contenedor, el `postCreateCommand` llama a **`init.sh`**, que detecta el estado 
 
 `.github/workflows/pruebas.yml` construye este mismo contenedor en GitHub y corre lint, formato y pruebas en cada
 `push` a `main` y en cada PR. Un segundo job enciende todos los grupos y prueba contra SQL Server y PostgreSQL
-reales; si tu proyecto no usa SQL, bórralo.
+reales: es la prueba de la plantilla, bórralo en tu proyecto.
 
 ---
 
@@ -260,13 +261,13 @@ Si el motor solo se alcanza por un **túnel SSH**, ver `README_AGENTS.md` §11, 
 │   ├── other/          # archivos (.csv, .parquet, .xlsx, …)
 │   └── sql/            # catálogo de consultas .sql (si usas SQL)
 ├── assets/             # lo visual del proyecto: marca · imagenes · iconos · fuentes · diagramas
-├── docs/               # documentación: objetivo, bitácora de decisiones, diccionario de datos
+├── docs/               # documentación: bitácora de decisiones, diccionario de datos, informes de auditoría
 ├── notebooks/          # exploración y prototipado (.ipynb)
 ├── sandbox/            # experimentos desechables — su contenido NO se versiona
 ├── tests/              # verificación formal (pytest) — el gate
 ├── output/             # entregable final, ya verificado
 ├── scripts/            # run_pipeline.py (entrada del pipeline) · smoke-test.sh (salud del proyecto)
-├── spec_agents/        # roster de agentes de IA, agnóstico de herramienta
+├── spec_agents/        # roster de agentes de IA, agnóstico de herramienta · juntas de auditoría
 ├── src/                # código reutilizable
 │   ├── config/         # lee el .env
 │   ├── db/             # conexión por motor y consultar() (si usas SQL)

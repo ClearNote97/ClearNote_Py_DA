@@ -1,6 +1,6 @@
-# `data/other/` — datos en formatos no-SQL
+# `data/other/` — archivos de datos
 
-Aquí viven los **archivos de datos de entrada** en los distintos formatos que **no son SQL**:
+Aquí viven los **archivos de datos de entrada** (las consultas a bases van en `data/sql/`):
 `.csv`, `.parquet`, `.xlsx`, `.json`, `.txt`, etc.
 
 - Es el **insumo** del análisis (el resultado va a `output/`).
