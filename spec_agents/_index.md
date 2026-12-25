@@ -42,3 +42,12 @@ Flujo: **ingesta → (SQL) → limpieza → stats/ML → visualización → repo
 | [`code-reviewer`](./code-reviewer.yaml) | Calidad, bugs, performance — gate pre-cierre. | `balanced` | read, grep, glob |
 | [`security-auditor`](./security-auditor.yaml) | Secretos de conexión, privacidad/PII de los datos. | `frontier` | read, grep, glob |
 | [`doc-writer`](./doc-writer.yaml) | Mantener `docs/` y el diccionario de datos en sync. | `balanced` | read, grep, glob, edit, write |
+
+## Juntas de auditoría (se convocan con tu aprobación)
+
+Procedimiento: [`juntas-de-auditoria.md`](./juntas-de-auditoria.md).
+
+| Agente | Propósito | `model_hint` | Herramientas |
+|---|---|---|---|
+| [`board-auditor`](./board-auditor.yaml) | Revisa lo terminado desde un solo lente, sin haber participado. | `frontier` | read, grep, glob, bash, write |
+| [`board-conciliator`](./board-conciliator.yaml) | Verifica, ordena y sintetiza lo que encontró la junta. | `frontier` | read, grep, glob, bash, write |

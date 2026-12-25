@@ -6,3 +6,5 @@ Pruebas con **pytest** que demuestran que algo funciona **antes** de darlo por b
 - Todo bug corregido lleva un test que lo **reproduce antes del fix**; cubrir happy path + edge + caso vacío.
 - Corren sin red ni base de datos: `uv run pytest`. La excepción es `test_sql_real.py`, que se omite salvo que
   lo pidas (`PROBAR_SQL=mssql`) y usa las credenciales del `.env`.
+- `test_estructura.py` vigila el tamaño de archivos y clases. Si adoptas la plantilla en un proyecto con archivos
+  largos, anótalos en `HEREDADOS`: desde ahí solo pueden encogerse.

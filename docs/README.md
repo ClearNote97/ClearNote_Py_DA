@@ -6,6 +6,7 @@ Documentación del proyecto, legible para tus yos futuros y para el agente (Clau
 - [`bitacora-decisiones.md`](./bitacora-decisiones.md) — el *por qué* de cada decisión no trivial.
   **Fuente única de verdad** de las decisiones; la memoria del agente apunta aquí (ver [`../README_AGENTS.md`](../README_AGENTS.md) §7).
 - [`diccionario-de-datos.md`](./diccionario-de-datos.md) — qué significa cada variable/campo de los datos.
+- [`audit/`](./audit/) — informes de las juntas de auditoría.
 
 **Notas:**
 - El **objetivo del requerimiento NO vive aquí**: vive en el `README.md` de la raíz del proyecto, que es

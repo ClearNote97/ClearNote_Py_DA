@@ -28,7 +28,7 @@ agrégalo también a la tabla del Índice de arriba)
 - **Contexto:** <qué problema o disyuntiva la motivó>
 - **Decisión:** <qué se decidió, en una frase>
 - **Por qué:** <la razón principal y los criterios considerados>
-- **Alternativas descartadas:** <qué otras opciones se evaluaron y por qué no>
+- **Alternativas descartadas:** <«no hacemos X, porque…»; reabrirlo exige evidencia nueva>
 - **Consecuencias:** <qué implica, a favor y en contra>
 
 ───────────────────────────────────────────────────────────────────────────── -->
