@@ -1,7 +1,8 @@
 # AGENTS.md — ClearNote_Py_DA
 
 > **Entrada estándar que los agentes de IA auto-leen.** El **contrato de trabajo** (cómo colaboramos,
-> agnóstico de herramienta) vive en **[`README_AGENTS.md`](./README_AGENTS.md)** — léelo **primero**.
+> agnóstico de herramienta) vive en **[`README_AGENTS.md`](./README_AGENTS.md)** — léelo **primero**
+> (es una página) y de `docs/contrato/` abre solo el tema que tu tarea necesite.
 > Este archivo suma solo lo **específico de este proyecto**.
 
 ## Los dos principios (rigen todo)
@@ -10,13 +11,13 @@
 - **🧩 Hipermodularidad** es la forma de construir: piezas pequeñas, de un solo propósito, con su prueba. Archivos de
   200 líneas (tope 250); lo vigila `tests/test_estructura.py`.
 
-Las reglas concretas están en [`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios). Tres más del contrato que conviene
+Las reglas concretas están en [`principios.md`](./docs/contrato/principios.md). Tres más del contrato que conviene
 tener presentes desde el inicio:
 
-- **Antes de partir módulos, nombrar, o diseñar pantallas, gráficos y mensajes, lee [`estandar/INICIO.md`](./estandar/INICIO.md)**
+- **Antes de partir módulos, nombrar, o diseñar pantallas, gráficos y mensajes, lee [`docs/estandar/INICIO.md`](./docs/estandar/INICIO.md)**
   y abre solo el tema que te sirva.
-- **Un «procede» autoriza una sola etapa**, salvo que el usuario diga expresamente lo contrario (§5).
-- **Antes de entregar o cerrar versión, propón una junta de auditoría** (§14).
+- **Un «procede» autoriza una sola etapa**, salvo que el usuario diga expresamente lo contrario.
+- **Antes de entregar o cerrar versión, propón una junta de auditoría** ([cuándo y cómo](./docs/contrato/auditorias.md)).
 
 ## Qué es este proyecto
 
@@ -34,7 +35,7 @@ ni importes algo de un grupo apagado: propón encenderlo y espera el visto bueno
   explícita, y se anota en la bitácora.
 - **SQL:** un `.sql` por propósito en `data/sql/`, ejecutado con `consultar()`. Valores siempre enlazados. En SQL Server
   no cambies `creator=` por `URL.create()`: vuelve el error IM002.
-- **Gráficos, tableros e informes:** [`estandar/temas/pantallas.md`](./estandar/temas/pantallas.md) antes de diseñarlos.
+- **Gráficos, tableros e informes:** [`docs/estandar/temas/pantallas.md`](./docs/estandar/temas/pantallas.md) antes de diseñarlos.
 - **Decisiones** en `docs/bitacora-decisiones.md`; **columnas y procedencia** en `docs/diccionario-de-datos.md`.
 
 ## Roster de agentes

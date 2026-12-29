@@ -30,8 +30,8 @@ en [una línea](#-enciende-solo-lo-que-uses); lo demás no se instala.
 
 Dos principios la orientan: **«Claridad es Cariño»** (lo que se entrega se entiende a la primera) e
 **hipermodularidad** (piezas pequeñas, de un solo propósito, con su prueba). Están en
-[`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios). El detalle de cómo aplicarlos,
-con la fuente de cada regla, está en [`estandar/`](./estandar/INICIO.md).
+[`principios.md`](./docs/contrato/principios.md). El detalle de cómo aplicarlos,
+con la fuente de cada regla, está en [`docs/estandar/`](./docs/estandar/INICIO.md).
 
 > **¿Buscas cómo trabajamos día a día (la dinámica agente ⇄ tú)?** Eso vive en **[`README_AGENTS.md`](./README_AGENTS.md)**.
 > Este archivo es el *qué es y cómo se instala*; ese otro es el *cómo colaboramos*.
@@ -42,7 +42,7 @@ con la fuente de cada regla, está en [`estandar/`](./estandar/INICIO.md).
 
 Del insumo al entregable, con un solo gate en el medio: nada llega a `output/` sin pasar por `tests/`.
 El recorrido es el mismo venga el dato de donde venga: un **archivo** (`data/other/`), una **consulta SQL**
-(`data/sql/`, con la conexión de `src/db/`) o ambos a la vez. Solo cambia el paso de insumos. El carril de abajo muestra **qué queda documentado** en cada paso, según el estándar de documentación (§7 de [`README_AGENTS.md`](./README_AGENTS.md)).
+(`data/sql/`, con la conexión de `src/db/`) o ambos a la vez. Solo cambia el paso de insumos. El carril de abajo muestra **qué queda documentado** en cada paso, según el estándar de documentación ([carpetas y documentación](./docs/contrato/carpetas-y-docs.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/diagramas/flujo-trabajo-oscuro.svg">
@@ -209,7 +209,7 @@ reales: es la prueba de la plantilla, bórralo en tu proyecto.
 ## 🗄️ Conexión a SQL
 
 Opcional: solo si tus datos vienen de una base. El estándar completo está en
-[`README_AGENTS.md`](./README_AGENTS.md) §11.
+[`docs/contrato/sql.md`](./docs/contrato/sql.md).
 
 1. **Enciende el grupo** del motor en `pyproject.toml`.
 2. **Credenciales en `.env`**, con prefijo por motor (`MSSQL_`, `PG_`, `ORACLE_`).
@@ -248,7 +248,7 @@ malicioso no la reescribe. No uses `.format()` ni f-strings para meter valores e
 | Error **TLS / certificado** (típico del Driver 18) | Cifrado obligatorio contra un certificado autofirmado | `MSSQL_ENCRYPT=yes` y `MSSQL_TRUST_SERVER_CERT=yes` |
 | *"En pyodbc funciona pero aquí no"* | Tu string traía un parámetro que el nuestro no | Agrégalo a `parts` en `mssql_connection_string()` |
 
-Si el motor solo se alcanza por un **túnel SSH**, ver `README_AGENTS.md` §11, Caso B.
+Si el motor solo se alcanza por un **túnel SSH**, ver [`tunel-ssh.md`](./docs/contrato/sql/tunel-ssh.md).
 
 ---
 
@@ -263,7 +263,8 @@ Si el motor solo se alcanza por un **túnel SSH**, ver `README_AGENTS.md` §11, 
 │   └── sql/            # catálogo de consultas .sql (si usas SQL)
 ├── assets/             # lo visual del proyecto: marca · imagenes · iconos · fuentes · diagramas
 ├── docs/               # documentación: bitácora de decisiones, diccionario de datos, informes de auditoría
-├── estandar/           # buenas prácticas con su fuente: INICIO.md → tema → regla (se abre solo lo necesario)
+│   ├── contrato/       #   cómo trabajamos, por temas (el inicio es README_AGENTS.md)
+│   └── estandar/       #   buenas prácticas con su fuente: INICIO.md → tema → regla (se abre solo lo necesario)
 ├── notebooks/          # exploración y prototipado (.ipynb)
 ├── sandbox/            # experimentos desechables — su contenido NO se versiona
 ├── tests/              # verificación formal (pytest) — el gate
@@ -280,7 +281,7 @@ Si el motor solo se alcanza por un **túnel SSH**, ver `README_AGENTS.md` §11, 
 ├── pyproject.toml      # dependencias, grupos encendidos y configuración de ruff y pytest
 ├── AGENTS.md           # entrada que los agentes de IA leen solos (CLAUDE.md apunta aquí)
 ├── README.md           # este archivo (qué es y cómo se instala)
-└── README_AGENTS.md     # el contrato de trabajo (dinámica agente ⇄ tú)
+└── README_AGENTS.md     # el contrato de trabajo, página de inicio (el detalle, en docs/contrato/)
 ```
 
 **Flujo de trabajo:** `sandbox/` (tanteo sucio) → `tests/` (gate que verifica) → `output/` (solo lo
@@ -292,7 +293,7 @@ comprobado). Cada carpeta tiene su propio `README.md` explicando su rol. La din�
 ## 🧹 Qué se versiona y qué no
 
 **Se versiona:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
-`uv.lock` cuando exista, `data/sql/*.sql`, `estandar/`, `tests/`, `output/`, los `README.md` de cada carpeta.
+`uv.lock` cuando exista, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, los `README.md` de cada carpeta.
 
 **No se versiona:** `.venv/`, cachés, `.env`, el **contenido** de `sandbox/` y `output/ejemplo/`. El detalle está en
 [`.gitignore`](./.gitignore).

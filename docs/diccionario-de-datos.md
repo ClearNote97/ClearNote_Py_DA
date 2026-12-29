@@ -12,7 +12,7 @@
 ## Glosario
 
 **Un término, un significado**, y el mismo en columnas, código, gráficos e informes
-([CB-004](../estandar/reglas/CB-004.md)). Solo los términos propios del tema.
+([CB-004](./estandar/reglas/CB-004.md)). Solo los términos propios del tema.
 
 | Término | Qué significa aquí | No usar |
 |---|---|---|

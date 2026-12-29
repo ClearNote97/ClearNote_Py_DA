@@ -5,4 +5,4 @@ con nombre autodescriptivo (`snake_case`, acción + objeto), para que listar la 
 repertorio sin abrir nada. Si tu proyecto no usa SQL, borra la carpeta.
 
 - Los valores variables son marcadores `:nombre`, documentados en la primera línea del archivo.
-- Se ejecutan con `consultar()` (`src/db/consultas.py`). Ver `README_AGENTS.md` §11.
+- Se ejecutan con `consultar()` (`src/db/consultas.py`). Ver [`docs/contrato/sql.md`](../../docs/contrato/sql.md).
