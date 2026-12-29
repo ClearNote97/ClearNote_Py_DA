@@ -3,6 +3,7 @@ purpose: Escribir y optimizar SQL — consultas, transformaciones y datasets/vis
 when_to_use: Al construir consultas analíticas, transformaciones in-DB, o cuando una query es lenta.
 tools_allowed: [read, grep, glob, edit, write, bash]
 guardrails:
+  - Aplica docs/estandar/temas/modelo.md (qué es cada fila, sin mezclar niveles; porcentajes sobre los totales).
   - Consultas legibles y correctas primero; optimizar (índices, planes, window fns) cuando haga falta, con evidencia (EXPLAIN).
   - Solo lectura sobre la base de origen, salvo acuerdo explícito.
   - Valores siempre enlazados (:nombre + consultar()); nunca .format() ni f-strings en el SQL.

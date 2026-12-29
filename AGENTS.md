@@ -14,8 +14,8 @@
 Las reglas concretas están en [`principios.md`](./docs/contrato/principios.md). Tres más del contrato que conviene
 tener presentes desde el inicio:
 
-- **Antes de partir módulos, nombrar, o diseñar pantallas, gráficos y mensajes, lee [`docs/estandar/INICIO.md`](./docs/estandar/INICIO.md)**
-  y abre solo el tema que te sirva.
+- **Antes de cargar datos, diseñar tablas, calcular indicadores, partir módulos, nombrar, o diseñar pantallas, gráficos y
+  mensajes, lee [`docs/estandar/INICIO.md`](./docs/estandar/INICIO.md)** y abre solo el tema que te sirva.
 - **Un «procede» autoriza una sola etapa**, salvo que el usuario diga expresamente lo contrario.
 - **Antes de entregar o cerrar versión, propón una junta de auditoría** ([cuándo y cómo](./docs/contrato/auditorias.md)).
 
@@ -35,6 +35,8 @@ ni importes algo de un grupo apagado: propón encenderlo y espera el visto bueno
   explícita, y se anota en la bitácora.
 - **SQL:** un `.sql` por propósito en `data/sql/`, ejecutado con `consultar()`. Valores siempre enlazados. En SQL Server
   no cambies `creator=` por `URL.create()`: vuelve el error IM002.
+- **Cargas:** [`docs/estandar/temas/flujos.md`](./docs/estandar/temas/flujos.md). **Tablas e indicadores:**
+  [`docs/estandar/temas/modelo.md`](./docs/estandar/temas/modelo.md).
 - **Gráficos, tableros e informes:** [`docs/estandar/temas/pantallas.md`](./docs/estandar/temas/pantallas.md) antes de diseñarlos.
 - **Decisiones** en `docs/bitacora-decisiones.md`; **columnas y procedencia** en `docs/diccionario-de-datos.md`.
 
