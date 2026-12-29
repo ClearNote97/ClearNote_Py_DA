@@ -10,9 +10,11 @@
 - **🧩 Hipermodularidad** es la forma de construir: piezas pequeñas, de un solo propósito, con su prueba. Archivos de
   200 líneas (tope 250); lo vigila `tests/test_estructura.py`.
 
-Las reglas concretas están en [`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios). Dos más del contrato que conviene
+Las reglas concretas están en [`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios). Tres más del contrato que conviene
 tener presentes desde el inicio:
 
+- **Antes de partir módulos, nombrar, o diseñar pantallas, gráficos y mensajes, lee [`estandar/INICIO.md`](./estandar/INICIO.md)**
+  y abre solo el tema que te sirva.
 - **Un «procede» autoriza una sola etapa**, salvo que el usuario diga expresamente lo contrario (§5).
 - **Antes de entregar o cerrar versión, propón una junta de auditoría** (§14).
 
@@ -32,6 +34,7 @@ ni importes algo de un grupo apagado: propón encenderlo y espera el visto bueno
   explícita, y se anota en la bitácora.
 - **SQL:** un `.sql` por propósito en `data/sql/`, ejecutado con `consultar()`. Valores siempre enlazados. En SQL Server
   no cambies `creator=` por `URL.create()`: vuelve el error IM002.
+- **Gráficos, tableros e informes:** [`estandar/temas/pantallas.md`](./estandar/temas/pantallas.md) antes de diseñarlos.
 - **Decisiones** en `docs/bitacora-decisiones.md`; **columnas y procedencia** en `docs/diccionario-de-datos.md`.
 
 ## Roster de agentes

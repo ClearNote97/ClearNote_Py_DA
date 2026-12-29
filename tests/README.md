@@ -8,3 +8,4 @@ Pruebas con **pytest** que demuestran que algo funciona **antes** de darlo por b
   lo pidas (`PROBAR_SQL=mssql`) y usa las credenciales del `.env`.
 - `test_estructura.py` vigila el tamaño de archivos y clases. Si adoptas la plantilla en un proyecto con archivos
   largos, anótalos en `HEREDADOS`: desde ahí solo pueden encogerse.
+- `test_estandar.py` vigila `estandar/`: sin enlaces rotos, reglas sueltas ni archivos largos.

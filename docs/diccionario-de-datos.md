@@ -9,6 +9,17 @@
 
 ---
 
+## Glosario
+
+**Un término, un significado**, y el mismo en columnas, código, gráficos e informes
+([CB-004](../estandar/reglas/CB-004.md)). Solo los términos propios del tema.
+
+| Término | Qué significa aquí | No usar |
+|---|---|---|
+| _cliente_ | _Persona o empresa con al menos una compra._ | _usuario, cuenta_ |
+
+---
+
 ## `<nombre_del_dataset>` — `data/other/<archivo>`
 
 _Breve descripción: qué representa cada fila, período que cubre, granularidad y fuente del dato._

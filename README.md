@@ -30,7 +30,8 @@ en [una línea](#-enciende-solo-lo-que-uses); lo demás no se instala.
 
 Dos principios la orientan: **«Claridad es Cariño»** (lo que se entrega se entiende a la primera) e
 **hipermodularidad** (piezas pequeñas, de un solo propósito, con su prueba). Están en
-[`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios).
+[`README_AGENTS.md`](./README_AGENTS.md#los-dos-principios). El detalle de cómo aplicarlos,
+con la fuente de cada regla, está en [`estandar/`](./estandar/INICIO.md).
 
 > **¿Buscas cómo trabajamos día a día (la dinámica agente ⇄ tú)?** Eso vive en **[`README_AGENTS.md`](./README_AGENTS.md)**.
 > Este archivo es el *qué es y cómo se instala*; ese otro es el *cómo colaboramos*.
@@ -262,6 +263,7 @@ Si el motor solo se alcanza por un **túnel SSH**, ver `README_AGENTS.md` §11, 
 │   └── sql/            # catálogo de consultas .sql (si usas SQL)
 ├── assets/             # lo visual del proyecto: marca · imagenes · iconos · fuentes · diagramas
 ├── docs/               # documentación: bitácora de decisiones, diccionario de datos, informes de auditoría
+├── estandar/           # buenas prácticas con su fuente: INICIO.md → tema → regla (se abre solo lo necesario)
 ├── notebooks/          # exploración y prototipado (.ipynb)
 ├── sandbox/            # experimentos desechables — su contenido NO se versiona
 ├── tests/              # verificación formal (pytest) — el gate
@@ -290,7 +292,7 @@ comprobado). Cada carpeta tiene su propio `README.md` explicando su rol. La din�
 ## 🧹 Qué se versiona y qué no
 
 **Se versiona:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
-`uv.lock` cuando exista, `data/sql/*.sql`, `tests/`, `output/`, los `README.md` de cada carpeta.
+`uv.lock` cuando exista, `data/sql/*.sql`, `estandar/`, `tests/`, `output/`, los `README.md` de cada carpeta.
 
 **No se versiona:** `.venv/`, cachés, `.env`, el **contenido** de `sandbox/` y `output/ejemplo/`. El detalle está en
 [`.gitignore`](./.gitignore).
