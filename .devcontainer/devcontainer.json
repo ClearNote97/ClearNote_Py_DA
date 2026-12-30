@@ -43,6 +43,9 @@
       ]
     }
   },
+  // MLflow (grupo opcional) envía estadísticas de uso a sus autores si no se apaga aquí
+  "containerEnv": { "MLFLOW_DISABLE_TELEMETRY": "true" },
+
   // 👤 Usuario por defecto en el contenedor
   "remoteUser": "root",
 

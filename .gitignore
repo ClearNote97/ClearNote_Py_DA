@@ -10,6 +10,11 @@ sandbox/*
 # Salida del pipeline de ejemplo
 output/ejemplo/
 
+# Experimentos de MLflow (src/utils/experimentos.py). No van a git: inclúyelos en tus respaldos
+output/experimentos/
+mlruns/
+mlflow.db
+
 # Cachés de herramientas
 .pytest_cache/
 .ruff_cache/

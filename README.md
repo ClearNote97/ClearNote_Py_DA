@@ -160,6 +160,7 @@ default-groups = ["dev", "mssql", "viz"]
 | `viz` | `matplotlib`, `seaborn` | + 80 MB |
 | `estadistica` | `scipy`, `statsmodels` | + 160 MB |
 | `ml` | `scikit-learn`, `xgboost` | + 450 MB |
+| `mlflow` | `mlflow`: guarda cada experimento para compararlo y repetirlo. Local, sin servidor | + 280 MB |
 | `sinteticos` | `faker`: datos falsos pero realistas para pruebas y demos | — |
 
 - **Después de cambiar la línea:** `bash init.sh` dentro del contenedor, y haz commit de `pyproject.toml` y `uv.lock`.

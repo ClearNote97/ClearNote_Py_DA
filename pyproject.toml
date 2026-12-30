@@ -38,6 +38,7 @@ oracle = ["sqlalchemy>=2.0", "oracledb>=3.4"]
 viz = ["matplotlib>=3.10", "seaborn>=0.13"]
 estadistica = ["scipy>=1.16", "statsmodels>=0.14.5"]
 ml = ["scikit-learn>=1.7", "xgboost>=3.0"]    # el más pesado: duplica el entorno
+mlflow = ["mlflow>=3.16"]    # guarda cada experimento (src/utils/experimentos.py); 3.16 = pandas 3
 
 # Datos realistas pero falsos (locale es_CO) para pruebas y demos; nunca datos reales
 sinteticos = ["faker>=38"]
