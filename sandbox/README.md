@@ -1,7 +1,7 @@
-# `sandbox/` — experimentos desechables
+# `sandbox/` — throwaway experiments
 
-Aquí se tantea sin miedo: probar una conexión, inspeccionar un dataframe, romper cosas.
+This is for rough exploration without fear: try a connection, inspect a dataframe, break things.
 
-- **El contenido NO se versiona**, salvo este `README.md` y [`notebooks/`](./notebooks/), la exploración que vale la pena conservar.
-- Es el primer eslabón del flujo **`sandbox/` → `tests/` → `output/`**: nada llega al entregable
-  sin pasar antes por el gate de `tests/`.
+- **The contents are NOT committed**, except this `README.md` and [`notebooks/`](./notebooks/), the exploration worth keeping.
+- It is the first link in the **`sandbox/` → `tests/` → `output/`** flow: nothing reaches the deliverable
+  without going through the `tests/` gate first.

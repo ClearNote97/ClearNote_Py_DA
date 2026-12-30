@@ -1,314 +1,320 @@
 <div align="center">
 
-<img src="./assets/diagramas/banner.svg" alt="ClearNote Py DA — Plantilla Dev Container para análisis de datos en Python" width="100%">
+<img src="./assets/diagrams/banner.svg" alt="ClearNote Py DA — Dev Container template for data analysis in Python" width="100%">
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14">
   <img src="https://img.shields.io/badge/uv-package%20manager-DE5FE9" alt="uv">
   <img src="https://img.shields.io/badge/Dev_Container-Docker-2496ED?logo=docker&logoColor=white" alt="Dev Container">
   <img src="https://img.shields.io/badge/pandas-3-150458?logo=pandas&logoColor=white" alt="pandas 3">
-  <img src="https://img.shields.io/badge/SQL-SQL_Server_·_PostgreSQL_·_Oracle-blue" alt="SQL opcional: SQL Server, PostgreSQL y Oracle">
+  <img src="https://img.shields.io/badge/SQL-SQL_Server_·_PostgreSQL_·_Oracle-blue" alt="Optional SQL: SQL Server, PostgreSQL and Oracle">
   <img src="https://img.shields.io/badge/AI_agent-ready-10A37F" alt="AI agent ready">
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT">
 </p>
 
-<p><em>Análisis y ciencia de datos en Python, con o sin SQL — del dato crudo al hallazgo.</em></p>
+<p><em>Data analysis and data science in Python, with or without SQL — from raw data to findings.</em></p>
 
-<a href="#-instalación-y-uso"><b>Instalación</b></a> &nbsp;·&nbsp; <a href="#-enciende-solo-lo-que-uses"><b>Qué instala</b></a> &nbsp;·&nbsp; <a href="#-conexión-a-sql"><b>SQL</b></a> &nbsp;·&nbsp; <a href="#-estructura-del-proyecto"><b>Estructura</b></a> &nbsp;·&nbsp; <a href="#-qué-se-versiona-y-qué-no"><b>Qué se versiona</b></a> &nbsp;·&nbsp; <a href="./README_AGENTS.md"><b>Contrato de trabajo</b></a>
+<a href="#-installation-and-usage"><b>Installation</b></a> &nbsp;·&nbsp; <a href="#%EF%B8%8F-turn-on-only-what-you-use"><b>What it installs</b></a> &nbsp;·&nbsp; <a href="#%EF%B8%8F-sql-connection"><b>SQL</b></a> &nbsp;·&nbsp; <a href="#-project-structure"><b>Structure</b></a> &nbsp;·&nbsp; <a href="#-what-is-committed-and-what-is-not"><b>What is committed</b></a> &nbsp;·&nbsp; <a href="./README_AGENTS.md"><b>Working contract</b></a>
+
+</div>
+
+<div align="center">
+
+**English** · [Español](./README.es.md)
 
 </div>
 
 <br>
 
-Plantilla **reproducible, ligera y portable** para analítica y ciencia de datos en Python sobre
-**VS Code + Dev Containers + Docker + `uv`**, en un entorno **aislado y consistente**, sin instalar el
-toolchain del proyecto en tu máquina.
+**Reproducible, lightweight and portable** template for analytics and data science in Python on
+**VS Code + Dev Containers + Docker + `uv`**, in an **isolated, consistent** environment, without installing the
+project toolchain on your machine.
 
-**Una sola plantilla para todo:** nace con lo básico (pandas y Excel) y el resto —SQL Server, PostgreSQL,
-Oracle, visualización, estadística, machine learning— viene listo pero **apagado**. Enciendes lo que uses
-en [una línea](#-enciende-solo-lo-que-uses); lo demás no se instala.
+**One template for everything:** it starts with the basics (pandas and Excel) and the rest —SQL Server, PostgreSQL,
+Oracle, visualization, statistics, machine learning— comes ready but **off**. You turn on what you use
+in [one line](#%EF%B8%8F-turn-on-only-what-you-use); the rest is not installed.
 
-Dos principios la orientan: **«Claridad es Cariño»** (lo que se entrega se entiende a la primera) e
-**hipermodularidad** (piezas pequeñas, de un solo propósito, con su prueba). Están en
-[`principios.md`](./docs/contrato/principios.md). El detalle de cómo aplicarlos,
-con la fuente de cada regla, está en [`docs/estandar/`](./docs/estandar/INICIO.md).
+Two principles guide it: **"Claridad es Cariño"** (*Clarity is Care*: what you deliver is understood on first read) and
+**hypermodularity** (small, single-purpose pieces, each with its test). They are in
+[`principles.md`](./docs/contract/principles.md). How to apply them, with the source of each rule,
+is in [`docs/standard/`](./docs/standard/START.md).
 
-> **¿Buscas cómo trabajamos día a día (la dinámica agente ⇄ tú)?** Eso vive en **[`README_AGENTS.md`](./README_AGENTS.md)**.
-> Este archivo es el *qué es y cómo se instala*; ese otro es el *cómo colaboramos*.
+> **Looking for how we work day to day (the agent ⇄ you dynamic)?** That lives in **[`README_AGENTS.md`](./README_AGENTS.md)**.
+> This file is *what it is and how to install it*; that one is *how we collaborate*.
 
 ---
 
-## 🔄 Flujo de trabajo
+## 🔄 Workflow
 
-Del insumo al entregable, con un solo gate en el medio: nada llega a `output/` sin pasar por `tests/`.
-El recorrido es el mismo venga el dato de donde venga: un **archivo** (`data/other/`), una **consulta SQL**
-(`data/sql/`, con la conexión de `src/db/`) o ambos a la vez. Solo cambia el paso de insumos. El carril de abajo muestra **qué queda documentado** en cada paso, según el estándar de documentación ([carpetas y documentación](./docs/contrato/carpetas-y-docs.md)).
+From input to deliverable, with a single gate in the middle: nothing reaches `output/` without going through `tests/`.
+The path is the same wherever the data comes from: a **file** (`data/other/`), a **SQL query**
+(`data/sql/`, with the connection from `src/db/`) or both at once. Only the input step changes. The bottom lane shows **what gets documented** at each step, following the documentation standard ([folders and documentation](./docs/contract/folders-and-docs.md)).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagramas/flujo-trabajo-oscuro.svg">
-  <img alt="Diagrama del flujo de trabajo de la plantilla" src="./assets/diagramas/flujo-trabajo-claro.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagrams/workflow-dark.svg">
+  <img alt="Diagram of the template workflow" src="./assets/diagrams/workflow-light.svg" width="100%">
 </picture>
 
 ---
 
-## ✅ Requisitos previos
+## ✅ Prerequisites
 
-- **Docker** en ejecución (en Windows, vía **WSL2**).
-- **Visual Studio Code** con la extensión **Dev Containers** (`ms-vscode-remote.remote-containers`).
+- **Docker** running (on Windows, through **WSL2**).
+- **Visual Studio Code** with the **Dev Containers** extension (`ms-vscode-remote.remote-containers`).
 - **Git**.
 
-No necesitas Python, `uv` ni drivers de bases de datos en el host: viven dentro del contenedor.
+You don't need Python, `uv` or database drivers on the host: they live inside the container.
 
 ---
 
-## 🚀 Instalación y uso
+## 🚀 Installation and usage
 
-### 1. Clona el repositorio
+### 1. Clone the repository
 
-**Por HTTPS:**
+**Over HTTPS:**
 
 ```bash
 git clone https://github.com/ClearNote97/ClearNote_Py_DA.git
 cd ClearNote_Py_DA
 ```
 
-**Por SSH:**
+**Over SSH:**
 
 ```bash
 git clone git@github.com:ClearNote97/ClearNote_Py_DA.git
 cd ClearNote_Py_DA
 ```
 
-### 2. Elimina el historial de la plantilla
+### 2. Delete the template history
 
-Esto es una **plantilla, no un proyecto en sí**: soltar el historial git que trae es **obligatorio**.
+This is a **template, not a project**: dropping the git history it comes with is **mandatory**.
 
 ```bash
 rm -rf .git
 ```
 
-### 3. Renombra la carpeta
+### 3. Rename the folder
 
-Ponle el nombre de tu proyecto (reemplaza `nuevo_nombre`):
+Give it your project's name (replace `new_name`):
 
 ```bash
 cd ..
-mv ClearNote_Py_DA nuevo_nombre
-cd nuevo_nombre
+mv ClearNote_Py_DA new_name
+cd new_name
 ```
 
-> El nombre de la carpeta es también el del devcontainer y el del contenedor (`<carpeta>_dev`):
-> **sin espacios** (usa `_` o `-`), porque Docker no los admite en nombres de contenedor.
+> The folder name is also the name of the devcontainer and of the container (`<folder>_dev`):
+> **no spaces** (use `_` or `-`), because Docker does not allow them in container names.
 
-### 4. Inicializa tu propio repositorio *(opcional)*
+### 4. Initialize your own repository *(optional)*
 
 ```bash
 git init
 git add .
-git commit -m "Proyecto inicial basado en la plantilla ClearNote Py DA"
+git commit -m "Initial project based on the ClearNote Py DA template"
 ```
 
-Y, si quieres conectarlo a un remoto:
+And, if you want to connect it to a remote:
 
 ```bash
-git remote add origin https://github.com/tu_usuario/tu_repositorio.git
+git remote add origin https://github.com/your_user/your_repository.git
 git push -u origin main
 ```
 
-### 5. Elige qué usa tu proyecto
+### 5. Choose what your project uses
 
-En `pyproject.toml`, agrega a `default-groups` los grupos que necesites (ver
-[la tabla](#-enciende-solo-lo-que-uses)). Si vas a usar SQL, copia `.env.example` a `.env` y llena las
-variables de tu motor. Si solo trabajas con archivos, no cambies nada.
+In `pyproject.toml`, add the groups you need to `default-groups` (see
+[the table](#%EF%B8%8F-turn-on-only-what-you-use)). If you are going to use SQL, copy `.env.example` to `.env` and fill in the
+variables for your engine. If you only work with files, change nothing.
 
-### 6. Abre en el contenedor
+### 6. Open in the container
 
-En VS Code: **Ctrl+Shift+P → Reopen in Container**. Espera a que termine el `postCreateCommand`: corre
-`init.sh`, que prepara `.venv`, instala lo encendido y al final hace el **smoke test** (configuración, sintaxis
-y pruebas). **No corras `pip install` a mano.** Puedes repetir el chequeo con `bash scripts/smoke-test.sh`.
+In VS Code: **Ctrl+Shift+P → Reopen in Container**. Wait for `postCreateCommand` to finish: it runs
+`init.sh`, which prepares `.venv`, installs what is turned on and at the end runs the **smoke test** (configuration, syntax
+and tests). **Don't run `pip install` by hand.** You can repeat the check with `bash scripts/smoke-test.sh`.
 
-**Míralo funcionar** con el ejemplo de datos sintéticos (no necesita archivos ni base de datos):
+**See it work** with the synthetic data example (it needs no files and no database):
 
 ```bash
-uv run python -m scripts.run_pipeline     # → output/ejemplo/ventas_por_mes.csv
+uv run python -m scripts.run_pipeline     # → output/example/sales_by_month.csv
 ```
 
-Al lado queda `ventas_por_mes.csv.origen.json`, que dice de qué insumo, fecha de corte, corrida y versión del código salió.
-Con `--corte 2026-02-28` se corre hasta otra fecha.
+Next to it you get `sales_by_month.csv.origin.json`, which says which input, cutoff date, run and code version it came from.
+With `--cutoff 2026-02-28` it runs up to a different date.
 
-> **Al empezar lo tuyo**, reemplaza `src/pipelines/main_pipeline.py` y borra `tests/test_pipeline.py`,
-> `tests/test_sql_real.py`, `data/sql/ventas_por_periodo.sql` y el job `todos-los-grupos` de
-> `.github/workflows/pruebas.yml`: son el ejemplo.
+> **When you start your own work**, replace `src/pipelines/main_pipeline.py` and delete `tests/test_pipeline.py`,
+> `tests/test_sql_real.py`, `data/sql/sales_by_period.sql` and the `all-groups` job in
+> `.github/workflows/tests.yml`: they are the example.
 
 ---
 
-## 🎚️ Enciende solo lo que uses
+## 🎚️ Turn on only what you use
 
-Una línea de `pyproject.toml` decide qué se instala:
+One line in `pyproject.toml` decides what gets installed:
 
 ```toml
 [tool.uv]
 default-groups = ["dev", "mssql", "viz"]
 ```
 
-| Grupo | Trae | Peso aprox. |
+| Group | Brings | Approx. size |
 |---|---|---|
-| *(base, siempre)* + `dev` | `pandas`, `numpy`, `pyarrow`, lectura y escritura de Excel · `pytest`, `ruff`, Jupyter | 400 MB |
-| `mssql` | SQL Server: `sqlalchemy`, `pyodbc` y el driver ODBC en la imagen | + 30 MB |
+| *(base, always)* + `dev` | `pandas`, `numpy`, `pyarrow`, Excel reading and writing · `pytest`, `ruff`, Jupyter | 400 MB |
+| `mssql` | SQL Server: `sqlalchemy`, `pyodbc` and the ODBC driver in the image | + 30 MB |
 | `postgres` | PostgreSQL: `sqlalchemy`, `psycopg` | + 30 MB |
-| `oracle` | Oracle: `sqlalchemy`, `oracledb` (sin Instant Client) | + 40 MB |
+| `oracle` | Oracle: `sqlalchemy`, `oracledb` (no Instant Client) | + 40 MB |
 | `viz` | `matplotlib`, `seaborn` | + 80 MB |
-| `estadistica` | `scipy`, `statsmodels` | + 160 MB |
+| `stats` | `scipy`, `statsmodels` | + 160 MB |
 | `ml` | `scikit-learn`, `xgboost` | + 450 MB |
-| `mlflow` | `mlflow`: guarda cada experimento para compararlo y repetirlo. Local, sin servidor | + 280 MB |
-| `sinteticos` | `faker`: datos falsos pero realistas para pruebas y demos | — |
+| `mlflow` | `mlflow`: saves each experiment so you can compare and repeat it. Local, no server | + 280 MB |
+| `synthetic` | `faker`: fake but realistic data for tests and demos | — |
 
-- **Después de cambiar la línea:** `bash init.sh` dentro del contenedor, y haz commit de `pyproject.toml` y `uv.lock`.
-- **Con `mssql`, además:** *Rebuild Container*, porque el driver ODBC va en la imagen.
-- **¿Falta una librería?** `uv add <paquete>` la suma a la base; `uv add --group viz <paquete>`, a un grupo.
+- **After changing the line:** `bash init.sh` inside the container, and commit `pyproject.toml` and `uv.lock`.
+- **With `mssql`, also:** *Rebuild Container*, because the ODBC driver goes in the image.
+- **Missing a library?** `uv add <package>` adds it to the base; `uv add --group viz <package>`, to a group.
 
 ---
 
-## ⚙️ Especificaciones técnicas
+## ⚙️ Technical specifications
 
-### Contenedor
+### Container
 
 | | |
 |---|---|
-| Imagen base | `python:3.14.5-slim-bookworm` |
-| Paquetes de sistema | `build-essential`, `ca-certificates`, `git` · con el grupo `mssql`: `unixodbc-dev`, `msodbcsql17` |
-| Gestor de dependencias | `uv` `0.11.13` (copiado desde `ghcr.io/astral-sh/uv`) |
-| Usuario | `root` |
-| Workspace | `/workspaces/<nombre-de-la-carpeta>` |
-| Entorno virtual | `.venv/` (intérprete: `${workspaceFolder}/.venv/bin/python`) |
+| Base image | `python:3.14.5-slim-bookworm` |
+| System packages | `build-essential`, `ca-certificates`, `git` · with the `mssql` group: `unixodbc-dev`, `msodbcsql17` |
+| Dependency manager | `uv` `0.11.13` (copied from `ghcr.io/astral-sh/uv`) |
+| User | `root` |
+| Workspace | `/workspaces/<folder-name>` |
+| Virtual environment | `.venv/` (interpreter: `${workspaceFolder}/.venv/bin/python`) |
 
-### Gestión de dependencias con `uv`
+### Dependency management with `uv`
 
-`uv` reemplaza a `pip` como herramienta de trabajo (más rápido, lockfiles reproducibles). Al crear el
-contenedor, el `postCreateCommand` llama a **`init.sh`**, que detecta el estado del proyecto y actúa solo:
+`uv` replaces `pip` as the working tool (faster, reproducible lockfiles). When the container is created,
+`postCreateCommand` calls **`init.sh`**, which detects the state of the project and acts on its own:
 
-| Estado del repo | Qué ejecuta |
+| Repo state | What it runs |
 |---|---|
-| Sin `uv.lock` (Estado 0: así nace la plantilla) | `uv lock` + `uv sync --locked`: fija las versiones vigentes ese día |
-| Con `uv.lock` (Estado N) | `uv sync --locked`: entorno idéntico y reproducible |
-| Con `uv.lock`, pero cambiaste `pyproject.toml` | Actualiza el lock sin mover lo que ya estaba fijado, y sincroniza |
+| Without `uv.lock` (State 0: how the template is born) | `uv lock` + `uv sync --locked`: pins the versions current that day |
+| With `uv.lock` (State N) | `uv sync --locked`: identical, reproducible environment |
+| With `uv.lock`, but you changed `pyproject.toml` | Updates the lock without moving what was already pinned, and syncs |
 
-> **Cuando `uv.lock` se genere o cambie, se versiona** — es la garantía de reproducibilidad.
+> **When `uv.lock` is generated or changes, commit it** — it is the guarantee of reproducibility.
 
 ### Editor (VS Code)
 
-- **Formateo y linting con Ruff**: formateo al guardar + `fixAll` y `organizeImports` en cada guardado.
-- **Type checking**: Pylance en modo `basic`, con *inlay hints* de tipos de variables y retornos.
-- **Extensiones preinstaladas**: Python, Pylance, Ruff, Jupyter, Even Better TOML,
+- **Formatting and linting with Ruff**: format on save + `fixAll` and `organizeImports` on every save.
+- **Type checking**: Pylance in `basic` mode, with type *inlay hints* for variables and return values.
+- **Preinstalled extensions**: Python, Pylance, Ruff, Jupyter, Even Better TOML,
   Path Intellisense, Material Icon Theme.
 
-### Integración continua
+### Continuous integration
 
-`.github/workflows/pruebas.yml` construye este mismo contenedor en GitHub y corre lint, formato y pruebas en cada
-`push` a `main` y en cada PR. Un segundo job enciende todos los grupos y prueba contra SQL Server y PostgreSQL
-reales: es la prueba de la plantilla, bórralo en tu proyecto.
+`.github/workflows/tests.yml` builds this same container on GitHub and runs lint, format and tests on every
+`push` to `main` and on every PR. A second job turns on all the groups and tests against real SQL Server and PostgreSQL:
+it is the test of the template, delete it in your project.
 
 ---
 
-## 🗄️ Conexión a SQL
+## 🗄️ SQL connection
 
-Opcional: solo si tus datos vienen de una base. El estándar completo está en
-[`docs/contrato/sql.md`](./docs/contrato/sql.md).
+Optional: only if your data comes from a database. The full standard is in
+[`docs/contract/sql.md`](./docs/contract/sql.md).
 
-1. **Enciende el grupo** del motor en `pyproject.toml`.
-2. **Credenciales en `.env`**, con prefijo por motor (`MSSQL_`, `PG_`, `ORACLE_`).
-3. **Consultas en `data/sql/*.sql`**, con marcadores `:nombre`; nunca SQL embebido en Python.
-4. **Ejecuta** con el engine de tu motor:
+1. **Turn on the group** for your database engine in `pyproject.toml`.
+2. **Credentials in `.env`**, with a prefix per database engine (`MSSQL_`, `PG_`, `ORACLE_`).
+3. **Queries in `data/sql/*.sql`**, with `:name` placeholders; never SQL embedded in Python.
+4. **Run** with the SQLAlchemy engine for your database:
 
 ```python
 from datetime import date
 
-from src.db.connection import get_engine_mssql  # o get_engine_postgres / get_engine_oracle
-from src.db.consultas import consultar
+from src.db.connection import get_engine_mssql  # or get_engine_postgres / get_engine_oracle
+from src.db.queries import run_query
 
-df = consultar(
-    "ventas_por_periodo.sql",
+df = run_query(
+    "sales_by_period.sql",
     get_engine_mssql(),
-    desde=date(2026, 1, 1),
-    hasta=date(2026, 2, 1),
-    ciudades=["Cali", "Neiva"],
+    start=date(2026, 1, 1),
+    end=date(2026, 2, 1),
+    cities=["Cali", "Neiva"],
 )
 ```
 
-Los valores viajan **enlazados**, aparte del texto de la consulta: un apóstrofo no la rompe y un texto
-malicioso no la reescribe. No uses `.format()` ni f-strings para meter valores en el SQL.
+Values travel **bound**, separate from the query text: an apostrophe does not break it and malicious text
+does not rewrite it. Don't use `.format()` or f-strings to put values into the SQL.
 
-**Para probar la conexión** contra tu servidor (solo crea una tabla temporal):
-`PROBAR_SQL=mssql uv run pytest tests/test_sql_real.py`
+**To test the connection** against your server (it only creates a temporary table):
+`RUN_SQL_TESTS=mssql uv run pytest tests/test_sql_real.py`
 
-### 🔧 Si la conexión falla
+### 🔧 If the connection fails
 
-| Síntoma | Causa | Solución |
+| Symptom | Cause | Fix |
 |---|---|---|
-| *"Falta 'pyodbc': agrega "mssql"…"* | El grupo está apagado | Agrégalo a `default-groups` y corre `bash init.sh` |
-| *"Can't open lib 'ODBC Driver 17…'"* | La imagen se construyó sin el driver, o `MSSQL_DRIVER` nombra otro | *Rebuild Container*; deja `MSSQL_DRIVER` vacío |
-| *"Cannot open database …"* sin haber dado base | La base **por defecto** del login no es accesible | `MSSQL_NAME=master` (o una base a la que tengas acceso) |
-| **`IM002`** *"data source name not found"* | Alguien cambió `creator=` por `URL.create()` para SQL Server: sin base cae en modo DSN y descarta el driver | Vuelve a `mssql_connection_string()` + `creator=` en `src/db/connection.py` |
-| Error **TLS / certificado** (típico del Driver 18) | Cifrado obligatorio contra un certificado autofirmado | `MSSQL_ENCRYPT=yes` y `MSSQL_TRUST_SERVER_CERT=yes` |
-| *"En pyodbc funciona pero aquí no"* | Tu string traía un parámetro que el nuestro no | Agrégalo a `parts` en `mssql_connection_string()` |
+| *"'pyodbc' is missing: add "mssql"…"* | The group is off | Add it to `default-groups` and run `bash init.sh` |
+| *"Can't open lib 'ODBC Driver 17…'"* | The image was built without the driver, or `MSSQL_DRIVER` names another one | *Rebuild Container*; leave `MSSQL_DRIVER` empty |
+| *"Cannot open database …"* without having given a database | The login's **default** database is not accessible | `MSSQL_NAME=master` (or a database you have access to) |
+| **`IM002`** *"data source name not found"* | Someone replaced `creator=` with `URL.create()` for SQL Server: without a database it falls into DSN mode and drops the driver | Go back to `mssql_connection_string()` + `creator=` in `src/db/connection.py` |
+| **TLS / certificate** error (typical of Driver 18) | Mandatory encryption against a self-signed certificate | `MSSQL_ENCRYPT=yes` and `MSSQL_TRUST_SERVER_CERT=yes` |
+| *"It works in pyodbc but not here"* | Your string had a parameter that ours does not | Add it to `parts` in `mssql_connection_string()` |
 
-Si el motor solo se alcanza por un **túnel SSH**, ver [`tunel-ssh.md`](./docs/contrato/sql/tunel-ssh.md).
+If the database is only reachable through an **SSH tunnel**, see [`ssh-tunnel.md`](./docs/contract/sql/ssh-tunnel.md).
 
 ---
 
-## 📂 Estructura del proyecto
+## 📂 Project structure
 
 ```
 .
-├── .devcontainer/      # Dockerfile + devcontainer.json (definición del entorno)
-├── .github/workflows/  # pruebas automáticas en GitHub
-├── data/               # insumos del proyecto
-│   ├── other/          # archivos (.csv, .parquet, .xlsx, …)
-│   └── sql/            # catálogo de consultas .sql (si usas SQL)
-├── assets/             # lo visual del proyecto: marca · imagenes · iconos · fuentes · diagramas
-├── docs/               # documentación: bitácora de decisiones, diccionario de datos, informes de auditoría
-│   ├── agentes/        #   roster de agentes de IA, agnóstico de herramienta · juntas de auditoría
-│   ├── contrato/       #   cómo trabajamos, por temas (el inicio es README_AGENTS.md)
-│   └── estandar/       #   buenas prácticas con su fuente: INICIO.md → tema → regla (se abre solo lo necesario)
-├── sandbox/            # experimentos desechables — su contenido NO se versiona
-│   └── notebooks/      #   exploración que se conserva: estos sí van a git
-├── tests/              # verificación formal (pytest) — el gate
-├── output/             # entregable final, ya verificado
-├── scripts/            # run_pipeline.py (entrada del pipeline) · smoke-test.sh (salud del proyecto)
-├── src/                # código reutilizable
-│   ├── config/         # lee el .env
-│   ├── db/             # conexión por motor y consultar() (si usas SQL)
-│   ├── pipelines/      # el flujo: extraer → transformar → validar → guardar
-│   └── utils/          # limpieza, fechas, números, identificadores
-├── init.sh             # deja el entorno listo (uv + smoke-test); lo corre el postCreateCommand
-├── .env.example        # plantilla de variables de entorno (copiar a .env)
-├── pyproject.toml      # dependencias, grupos encendidos y configuración de ruff y pytest
-├── AGENTS.md           # entrada que los agentes de IA leen solos (CLAUDE.md apunta aquí)
-├── README.md           # este archivo (qué es y cómo se instala)
-└── README_AGENTS.md     # el contrato de trabajo, página de inicio (el detalle, en docs/contrato/)
+├── .devcontainer/      # Dockerfile + devcontainer.json (environment definition)
+├── .github/workflows/  # automated tests on GitHub
+├── data/               # project inputs
+│   ├── other/          # files (.csv, .parquet, .xlsx, …)
+│   └── sql/            # catalog of .sql queries (if you use SQL)
+├── assets/             # the project's visuals: brand · images · icons · fonts · diagrams
+├── docs/               # documentation: decision log, data dictionary, audit reports
+│   ├── agents/         #   AI agent roster, tool-agnostic · audit boards
+│   ├── contract/       #   how we work, by topic (the start page is README_AGENTS.md)
+│   └── standard/       #   good practices with their source: START.md → topic → rule (open only what you need)
+├── sandbox/            # throwaway experiments — contents NOT committed
+│   └── notebooks/      #   exploration worth keeping: these do go into git
+├── tests/              # formal verification (pytest) — the gate
+├── output/             # final deliverable, already verified
+├── scripts/            # run_pipeline.py (pipeline entry point) · smoke-test.sh (project health)
+├── src/                # reusable code
+│   ├── config/         # reads the .env
+│   ├── db/             # connection per database engine and run_query() (if you use SQL)
+│   ├── pipelines/      # the flow: extract → transform → validate → save
+│   └── utils/          # cleaning, dates, numbers, identifiers
+├── init.sh             # gets the environment ready (uv + smoke-test); postCreateCommand runs it
+├── .env.example        # environment variables template (copy to .env)
+├── pyproject.toml      # dependencies, groups turned on, and ruff and pytest configuration
+├── AGENTS.md           # entry point AI agents read on their own (CLAUDE.md points here)
+├── README.md           # this file (what it is and how to install it)
+└── README_AGENTS.md     # the working contract, start page (details in docs/contract/)
 ```
 
-**Flujo de trabajo:** `sandbox/` (tanteo sucio) → `tests/` (gate que verifica) → `output/` (solo lo
-comprobado). Cada carpeta tiene su propio `README.md` explicando su rol. La dinámica completa está en
+**Workflow:** `sandbox/` (rough exploration) → `tests/` (the gate that verifies) → `output/` (only what was
+checked). Each folder has its own `README.md` explaining its role. The full dynamic is in
 **[`README_AGENTS.md`](./README_AGENTS.md)**.
 
 ---
 
-## 🧹 Qué se versiona y qué no
+## 🧹 What is committed and what is not
 
-**Se versiona:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
-`uv.lock` cuando exista, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, los `README.md` de cada carpeta.
+**Committed:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
+`uv.lock` when it exists, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, the `README.md` of each folder.
 
-**No se versiona:** `.venv/`, cachés, `.env`, `output/ejemplo/` y el **contenido** de `sandbox/`, salvo sus notebooks. El detalle está en
+**Not committed:** `.venv/`, caches, `.env`, `output/example/` and the **contents** of `sandbox/`, except its notebooks. Details in
 [`.gitignore`](./.gitignore).
 
-> El `.env` **nunca** se versiona. Usa `.env.example` como referencia y crea tu `.env` local.
+> `.env` is **never** committed. Use `.env.example` as a reference and create your local `.env`.
 
 ---
 
 <div align="center">
 
-<sub>Distribuido bajo licencia <a href="https://opensource.org/license/MIT">MIT</a> · Puedes copiar, modificar y reutilizar libremente esta plantilla.</sub><br>
-<sub>Hecho por <b>MSc. Nicolás Enrique Valencia Santiago</b> · Enriquecido con <a href="https://github.com/ftuga/helix_asisten">Helix</a>, el agente de IA de <a href="https://github.com/ftuga">ftuga</a>.</sub>
+<sub>Distributed under the <a href="https://opensource.org/license/MIT">MIT</a> license · You may copy, modify and reuse this template freely.</sub><br>
+<sub>Made by <b>MSc. Nicolás Enrique Valencia Santiago</b> · Enriched with <a href="https://github.com/ftuga/helix_asisten">Helix</a>, the AI agent by <a href="https://github.com/ftuga">ftuga</a>.</sub>
 
 </div>

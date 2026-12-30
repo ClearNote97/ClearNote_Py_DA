@@ -1,8 +1,8 @@
-"""Conexión contra servidores REALES. Se omite salvo que lo pidas:
+"""Connection against REAL servers. Skipped unless you ask for it:
 
-    PROBAR_SQL=mssql,postgres uv run pytest tests/test_sql_real.py
+    RUN_SQL_TESTS=mssql,postgres uv run pytest tests/test_sql_real.py
 
-Usa las credenciales del `.env`. Solo crea una tabla temporal, que muere con la conexión.
+Uses the credentials in `.env`. It only creates a temporary table, which dies with the connection.
 """
 
 import os
@@ -12,44 +12,45 @@ import pytest
 
 from src.db import connection
 
-MOTORES = [m for m in os.getenv("PROBAR_SQL", "").split(",") if m]
-if not MOTORES:
-    pytest.skip("PROBAR_SQL no definida", allow_module_level=True)
+ENGINES = [m for m in os.getenv("RUN_SQL_TESTS", "").split(",") if m]
+if not ENGINES:
+    pytest.skip("RUN_SQL_TESTS not set", allow_module_level=True)
 
 import sqlalchemy as sa
 
-from src.db.consultas import CARPETA_SQL, consultar
+from src.db.queries import SQL_FOLDER, run_query
 
 
-@pytest.mark.parametrize("motor", MOTORES)
-def test_ejemplo_contra_el_motor(motor, tmp_path):
-    engine = getattr(connection, f"get_engine_{motor}")()
-    tabla = {"mssql": "#ventas", "postgres": "ventas", "oracle": "ORA$PTT_ventas"}[motor]
-    crear = {
-        "mssql": f"CREATE TABLE {tabla}",
-        "postgres": f"CREATE TEMPORARY TABLE {tabla}",
-        "oracle": f"CREATE PRIVATE TEMPORARY TABLE {tabla}",
-    }[motor]
+@pytest.mark.parametrize("name", ENGINES)
+def test_example_against_the_engine(name, tmp_path):
+    engine = getattr(connection, f"get_engine_{name}")()
+    table = {"mssql": "#sales", "postgres": "sales", "oracle": "ORA$PTT_sales"}[name]
+    create = {
+        "mssql": f"CREATE TABLE {table}",
+        "postgres": f"CREATE TEMPORARY TABLE {table}",
+        "oracle": f"CREATE PRIVATE TEMPORARY TABLE {table}",
+    }[name]
     with engine.connect() as c:
-        c.execute(sa.text(f"{crear} (id_venta INT, fecha DATE, ciudad VARCHAR(30), monto INT)"))
-        for fila in [
-            {"i": 1, "f": date(2026, 1, 5), "c": "O'Higgins", "m": 10},
-            {"i": 2, "f": date(2026, 1, 6), "c": "Cali", "m": 20},
-            {"i": 3, "f": date(2026, 2, 1), "c": "Cali", "m": 30},
+        c.execute(sa.text(f"{create} (sale_id INT, sale_date DATE, city VARCHAR(30), amount INT)"))
+        for row in [
+            {"i": 1, "d": date(2026, 1, 5), "c": "O'Higgins", "a": 10},
+            {"i": 2, "d": date(2026, 1, 6), "c": "Cali", "a": 20},
+            {"i": 3, "d": date(2026, 2, 1), "c": "Cali", "a": 30},
         ]:
-            c.execute(sa.text(f"INSERT INTO {tabla} VALUES (:i, :f, :c, :m)"), fila)
-        original = (CARPETA_SQL / "ventas_por_periodo.sql").read_text(encoding="utf-8")
-        (tmp_path / "ventas.sql").write_text(
-            original.replace("FROM ventas", f"FROM {tabla}"), encoding="utf-8"
+            c.execute(sa.text(f"INSERT INTO {table} VALUES (:i, :d, :c, :a)"), row)
+        original = (SQL_FOLDER / "sales_by_period.sql").read_text(encoding="utf-8")
+        (tmp_path / "sales.sql").write_text(
+            original.replace("FROM sales", f"FROM {table}"), encoding="utf-8"
         )
-        out = consultar(
-            "ventas.sql",
+        out = run_query(
+            "sales.sql",
             c,
-            carpeta=tmp_path,
-            desde=date(2026, 1, 1),
-            hasta=date(2026, 2, 1),
-            ciudades=["O'Higgins", "Cali"],
+            folder=tmp_path,
+            start=date(2026, 1, 1),
+            end=date(2026, 2, 1),
+            cities=["O'Higgins", "Cali"],
         )
-        assert out["id_venta"].tolist() == [1, 2]
+        assert out["sale_id"].tolist() == [1, 2]
+        assert "date" in out.columns
         c.rollback()
     engine.dispose()

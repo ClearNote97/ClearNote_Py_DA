@@ -1,7 +1,7 @@
-# `sandbox/notebooks/` — exploración y prototipado
+# `sandbox/notebooks/` — exploration and prototyping
 
-Notebooks (`.ipynb` / `.py`) para explorar datos, prototipar y comunicar hallazgos de forma iterativa.
+Notebooks (`.ipynb` / `.py`) to explore data, prototype and communicate findings iteratively.
 
-- Es espacio de **exploración**, no de entregable: lo que se consolide pasa a `src/` (código reutilizable)
-  o sigue el flujo `tests/ → output/`.
-- A diferencia del resto de `sandbox/`, **sí va a git**: guarda el notebook sin resultados que muestren datos reales.
+- It is a space for **exploration**, not deliverables: what consolidates moves to `src/` (reusable code)
+  or follows the `tests/ → output/` flow.
+- Unlike the rest of `sandbox/`, **it does go into git**: save the notebook without outputs that show real data.

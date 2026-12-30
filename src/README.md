@@ -1,10 +1,10 @@
-# src/ — Código del proyecto
+# src/ — Project code
 
-Código Python reutilizable del análisis, separado por responsabilidad. `sandbox/` consume esto.
+Reusable Python code for the analysis, split by responsibility. `sandbox/` uses it.
 
-| Carpeta | Rol |
+| Folder | Role |
 |---|---|
-| `config/` | Lee credenciales y parámetros del `.env` (prefijo por motor). |
-| `db/` | Un engine **SQLAlchemy** por motor y `consultar()` para los `.sql`. Solo si usas SQL. |
-| `pipelines/` | El flujo: extraer → transformar → validar → guardar. |
-| `utils/` | Limpieza, fechas, números e identificadores sobre **pandas**. |
+| `config/` | Reads credentials and parameters from `.env` (one prefix per engine). |
+| `db/` | One **SQLAlchemy** engine per database engine, and `run_query()` for `.sql` files. Only if you use SQL. |
+| `pipelines/` | The flow: extract → transform → validate → save. |
+| `utils/` | Cleaning, dates, numbers and identifiers on top of **pandas**. |

@@ -1,13 +1,13 @@
-# `data/` — datos del proyecto
+# `data/` — project data
 
-Raíz de los insumos de datos del análisis.
+Root folder for the data inputs of the analysis.
 
-- **`other/`** → los **archivos de datos** (`.csv`, `.parquet`, `.xlsx`, `.json`, …): los microdatos de entrada.
-- **`sql/`** → el **catálogo de consultas** (`.sql`), si tus datos vienen de una base. Nada de código Python.
-- El **diccionario de datos** no vive aquí, sino en `docs/`.
+- **`other/`** → the **data files** (`.csv`, `.parquet`, `.xlsx`, `.json`, …): the input microdata.
+- **`sql/`** → the **query catalog** (`.sql`), if your data comes from a database. No Python code here.
+- The **data dictionary** does not live here, but in `docs/`.
 
-> **Una carga verde no es una carga buena.** Después de cada lectura o consulta, valida **conteos y
-> cobertura** (filas esperadas, columnas con datos, rango de fechas): un `.xlsx` que entra con 0 filas o
-> con columnas vacías "sin error" es una bandera roja (hoja equivocada, filtro mal puesto, formato
-> nuevo del proveedor), y un `try/except` que no explota no prueba nada. Antes de dar una fuente por
-> lista, haz un **piloto con datos reales**, no solo con ejemplos de juguete.
+> **A load that passes is not a good load.** After every read or query, check **counts and coverage**
+> (expected rows, columns with data, date range): an `.xlsx` that comes in with 0 rows or empty columns
+> "with no error" is a red flag (wrong sheet, badly set filter, new format from the provider), and a
+> `try/except` that doesn't blow up proves nothing. Before you call a source ready, run a **pilot with
+> real data**, not only with toy examples.

@@ -1,8 +1,8 @@
-# src/db — Conexión a bases de datos
+# src/db — Database connections
 
-- `connection.py` — un engine por motor (`get_engine_mssql()`, `get_engine_postgres()`, `get_engine_oracle()`). Cada
-  función carga su driver al usarla, así que solo necesitas encendido el grupo de tu motor. SQL Server le entrega a
-  pyodbc el string ODBC exacto con `creator=` (evita el `IM002` sin base); los demás usan `URL.create()`.
-- `consultas.py` — `consultar()` ejecuta un `.sql` de `data/sql/` con los valores enlazados.
+- `connection.py` — one engine per database engine (`get_engine_mssql()`, `get_engine_postgres()`, `get_engine_oracle()`).
+  Each function loads its driver when you use it, so you only need your engine's group turned on. SQL Server hands pyodbc
+  the exact ODBC string through `creator=` (avoids `IM002` when there is no database); the others use `URL.create()`.
+- `queries.py` — `run_query()` runs a `.sql` file from `data/sql/` with bound values.
 
-Ver "Conexión a SQL" en el README de la raíz (incluye solución de problemas).
+See "SQL connection" in the root README (includes troubleshooting).

@@ -1,21 +1,21 @@
-# Dev Container para análisis de datos en Python.
+# Dev Container for data analysis in Python.
 
-# ✅ Imagen base ligera de Python 3.14.5 sobre Debian ("bookworm" = Debian 12)
+# ✅ Slim Python 3.14.5 base image on Debian ("bookworm" = Debian 12)
 FROM python:3.14.5-slim-bookworm
 
-# ⚙️ Evita mensajes interactivos durante instalaciones con apt
+# ⚙️ Avoids interactive prompts during apt installs
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 🔧 Dependencias de sistema base (compiladores para paquetes sin wheel, certificados HTTPS y git)
+# 🔧 Base system dependencies (compilers for packages without a wheel, HTTPS certificates and git)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     git \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# 🗄️ Driver ODBC de SQL Server: se instala SOLO si pyproject.toml tiene "mssql" en default-groups.
-# Al encender o apagar ese grupo: Rebuild Container. PostgreSQL y Oracle no necesitan nada aquí.
-# (La clave de Microsoft va por keyring: apt-key ya no existe en Debian 12.)
+# 🗄️ SQL Server ODBC driver: installed ONLY if pyproject.toml has "mssql" in default-groups.
+# When you turn that group on or off: Rebuild Container. PostgreSQL and Oracle need nothing here.
+# (Microsoft's key goes through a keyring: apt-key no longer exists in Debian 12.)
 COPY pyproject.toml /tmp/pyproject.toml
 RUN set -eu; \
     if python -c 'import sys, tomllib; g = tomllib.load(open("/tmp/pyproject.toml", "rb"))["tool"]["uv"]["default-groups"]; sys.exit(not (g == "all" or "mssql" in g))'; then \
@@ -32,28 +32,28 @@ RUN set -eu; \
     fi
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 🧰 (OPCIONAL) Paquetes del sistema que han pedido proyectos reales.
-#    Descomenta solo lo que tu proyecto necesite. Lo que se instala a mano dentro del
-#    contenedor se pierde al recrearlo; lo que vive aquí, no.
+# 🧰 (OPTIONAL) System packages that real projects have asked for.
+#    Uncomment only what your project needs. What you install by hand inside the container
+#    is lost when you recreate it; what lives here is not.
 # ─────────────────────────────────────────────────────────────────────────────
-# Excel con macros o conversión a PDF (LibreOffice sin interfaz + puente UNO, que usa el
-# python3 del sistema, no el de esta imagen):
+# Excel with macros or PDF conversion (headless LibreOffice + UNO bridge, which uses the
+# system python3, not the one in this image):
 # RUN apt-get update && apt-get install -y --no-install-recommends libreoffice-calc python3-uno \
 #     && apt-get clean && rm -rf /var/lib/apt/lists/*
 #
-# Geoespacial (solo si alguna dependencia no trae wheel para tu versión de Python):
+# Geospatial (only if a dependency has no wheel for your Python version):
 # RUN apt-get update && apt-get install -y --no-install-recommends \
 #         gdal-bin libgdal-dev libgeos-dev libproj-dev ghostscript \
 #     && apt-get clean && rm -rf /var/lib/apt/lists/*
 #
-# Metadatos de fotos y video:
+# Photo and video metadata:
 # RUN apt-get update && apt-get install -y --no-install-recommends libimage-exiftool-perl \
 #     && apt-get clean && rm -rf /var/lib/apt/lists/*
 #
-# Binario externo FIJADO y VERIFICADO (patrón; ejemplo con rclone):
-#   - versión = la release de seguridad vigente (búscala), no la que recuerdes;
-#   - el ARG se llama PIN_<HERRAMIENTA>_VERSION: rclone lee las variables RCLONE_* como
-#     opciones y un ARG RCLONE_VERSION rompe el build.
+# External binary, PINNED and VERIFIED (pattern; example with rclone):
+#   - version = the current security release (look it up), not the one you remember;
+#   - the ARG is named PIN_<TOOL>_VERSION: rclone reads RCLONE_* variables as options,
+#     and an ARG named RCLONE_VERSION breaks the build.
 # ARG PIN_RCLONE_VERSION=vX.Y.Z
 # RUN apt-get update && apt-get install -y --no-install-recommends curl unzip \
 #     && curl -fsSLO "https://downloads.rclone.org/${PIN_RCLONE_VERSION}/rclone-${PIN_RCLONE_VERSION}-linux-amd64.zip" \
@@ -63,5 +63,5 @@ RUN set -eu; \
 #     && install -m 0755 "rclone-${PIN_RCLONE_VERSION}-linux-amd64/rclone" /usr/local/bin/ \
 #     && rm -rf rclone-* && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# 📦 Instalar uv desde la imagen oficial de Astral (versión fijada)
+# 📦 Install uv from Astral's official image (pinned version)
 COPY --from=ghcr.io/astral-sh/uv:0.11.13 /uv /uvx /bin/

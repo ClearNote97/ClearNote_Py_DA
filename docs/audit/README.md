@@ -1,4 +1,4 @@
-# docs/audit — Informes de las juntas de auditoría
+# docs/audit — Audit board reports
 
-Un archivo por auditoría: `AAAA-MM-DD-junta.md`. Sin datos privados. Procedimiento:
-[`docs/agentes/juntas-de-auditoria.md`](../agentes/juntas-de-auditoria.md).
+One file per audit: `YYYY-MM-DD-board.md`. No private data. Procedure:
+[`docs/agents/audit-boards.md`](../agents/audit-boards.md).

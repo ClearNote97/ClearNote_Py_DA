@@ -1,18 +1,18 @@
 {
-  // Nombre = carpeta del proyecto (en VS Code y en Docker), nunca uno genérico de la plantilla.
+  // Name = project folder (in VS Code and in Docker), never a generic template name.
   "name": "${localWorkspaceFolderBasename}",
-  // 🐳 Imagen base de Dev Containers (incluye VS Code + Python)
+  // 🐳 Dev Containers base image (includes VS Code + Python)
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
   },
-  // 📂 Carpeta de trabajo dentro del contenedor
+  // 📂 Working folder inside the container
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  // Contenedor con nombre fijo derivado de la carpeta (por defecto Docker inventa uno al azar).
-  // La carpeta no debe tener espacios: Docker no los admite en nombres de contenedor.
+  // Container with a fixed name taken from the folder (by default Docker makes up a random one).
+  // The folder must not have spaces: Docker does not allow them in container names.
   "runArgs": ["--name", "${localWorkspaceFolderBasename}_dev"],
   "customizations": {
-    // ⚙️ Personalizaciones adicionales para VS Code
+    // ⚙️ Extra customizations for VS Code
     "vscode": {
       "settings": {
         "[python]": {
@@ -23,7 +23,7 @@
             "source.organizeImports.ruff": "explicit"
           }
         },
-        // Se establece el intérprete de Python dentro del entorno virtual creado por uv
+        // Sets the Python interpreter to the one in the virtual environment created by uv
         "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
         "python.analysis.typeCheckingMode": "basic",
         "python.analysis.inlayHints.variableTypes": true,
@@ -31,7 +31,7 @@
         "editor.wordWrap": "on",
         "workbench.iconTheme": "material-icon-theme"
       },
-      // Extensiones recomendadas para una experiencia de desarrollo óptima
+      // Recommended extensions for a good development experience
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
@@ -43,13 +43,13 @@
       ]
     }
   },
-  // MLflow (grupo opcional) envía estadísticas de uso a sus autores si no se apaga aquí
+  // MLflow (optional group) sends usage statistics to its authors unless turned off here
   "containerEnv": { "MLFLOW_DISABLE_TELEMETRY": "true" },
 
-  // 👤 Usuario por defecto en el contenedor
+  // 👤 Default user in the container
   "remoteUser": "root",
 
-  // 🐍 init.sh instala con uv la base y los grupos encendidos en pyproject.toml; al final corre
-  // scripts/smoke-test.sh (no bloquea).
+  // 🐍 init.sh uses uv to install the base and the groups turned on in pyproject.toml; at the end it runs
+  // scripts/smoke-test.sh (does not block).
   "postCreateCommand": "bash init.sh"
 }

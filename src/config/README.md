@@ -1,4 +1,4 @@
-# src/config — Configuración
+# src/config — Settings
 
-Lee credenciales y parámetros desde el `.env` (`python-dotenv`). Un **prefijo por motor**
-(`MSSQL_`, `PG_`, `ORACLE_`), nunca un genérico `DB_`. Cero credenciales en el código.
+Reads credentials and parameters from `.env` (`python-dotenv`). One **prefix per engine**
+(`MSSQL_`, `PG_`, `ORACLE_`), never a generic `DB_`. Zero credentials in the code.

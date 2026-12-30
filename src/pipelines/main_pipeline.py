@@ -1,14 +1,14 @@
-"""EJEMPLO de punta a punta (reemplázalo por el tuyo): insumo → limpieza → gate → corte → entregable.
+"""End-to-end EXAMPLE (replace it with yours): input → cleaning → gate → cutoff → deliverable.
 
-Usa datos sintéticos para correr sin archivos ni bases. Para partir de una fuente real,
-cambia `extraer()` y di en `INSUMO` cuál es (`Path("data/other/ventas.xlsx")` o el nombre del .sql):
+It uses synthetic data so it runs without files or databases. To start from a real source,
+change `extract()` and say which one in `SOURCE` (`Path("data/other/sales.xlsx")` or the .sql name):
 
-    # archivo
-    return pd.read_excel("data/other/ventas.xlsx", dtype=str)
+    # file
+    return pd.read_excel("data/other/sales.xlsx", dtype=str)
 
-    # base de datos (enciende el grupo del motor en pyproject.toml)
-    return consultar("ventas_por_periodo.sql", get_engine_mssql(), desde=..., hasta=...,
-                     ciudades=[...])
+    # database (turn on the engine's group in pyproject.toml)
+    return run_query("sales_by_period.sql", get_engine_mssql(), start=..., end=...,
+                     cities=[...])
 """
 
 from datetime import date, timedelta
@@ -17,74 +17,74 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.utils.clean_whitespace import limpiar_espacios_en_blanco
+from src.utils.clean_whitespace import strip_whitespace
 from src.utils.format_variables import format_dates, format_flt
-from src.utils.procedencia import describir_origen, guardar_origen
+from src.utils.provenance import describe_origin, save_origin
 
-SALIDA = Path(__file__).resolve().parents[2] / "output" / "ejemplo" / "ventas_por_mes.csv"
-INSUMO: str | Path = "datos sintéticos (semilla 7)"
-CORTE = date(2026, 3, 31)  # la del ejemplo; nunca la fecha de hoy
+OUTPUT = Path(__file__).resolve().parents[2] / "output" / "example" / "sales_by_month.csv"
+SOURCE: str | Path = "synthetic data (seed 7)"
+CUTOFF = date(2026, 3, 31)  # the example's date; never today's date
 
 
-def extraer(n: int = 200, semilla: int = 7) -> pd.DataFrame:
-    """Datos sintéticos con la suciedad típica: espacios, dd/mm/aaaa, coma decimal, fila vacía."""
-    rng = np.random.default_rng(semilla)
-    fechas = pd.Timestamp("2026-01-01") + pd.to_timedelta(rng.integers(0, 90, n), unit="D")
-    montos = [f"{m:,.2f}" for m in rng.uniform(10_000, 900_000, n)]
+def extract(n: int = 200, seed: int = 7) -> pd.DataFrame:
+    """Synthetic data with typical dirt: spaces, dd/mm/yyyy, decimal comma, empty row."""
+    rng = np.random.default_rng(seed)
+    dates = pd.Timestamp("2026-01-01") + pd.to_timedelta(rng.integers(0, 90, n), unit="D")
+    amounts = [f"{m:,.2f}" for m in rng.uniform(10_000, 900_000, n)]
     df = pd.DataFrame(
         {
-            " id_venta ": [f"{i:05d}" for i in range(1, n + 1)],
-            "fecha": fechas.strftime("%d/%m/%Y"),
-            "ciudad": rng.choice(["Bogotá", " Cali", "Neiva  ", "Santa   Marta"], n),
-            "monto": [m.translate(str.maketrans(",.", ".,")) for m in montos],
+            " sale_id ": [f"{i:05d}" for i in range(1, n + 1)],
+            "date": dates.strftime("%d/%m/%Y"),
+            "city": rng.choice(["Bogotá", " Cali", "Neiva  ", "Santa   Marta"], n),
+            "amount": [m.translate(str.maketrans(",.", ".,")) for m in amounts],
         }
     )
     df.loc[n] = ["", " ", "", ""]
     return df
 
 
-def transformar(crudo: pd.DataFrame) -> pd.DataFrame:
-    """Limpia y tipa. El formato de fecha y el decimal se declaran; nada se adivina."""
-    df = limpiar_espacios_en_blanco(crudo)
-    df = format_dates(df, ["fecha"], date_format="%d/%m/%Y")
-    return format_flt(df, ["monto"], decimal=",")
+def transform(raw: pd.DataFrame) -> pd.DataFrame:
+    """Cleans and types. Date format and decimal mark are declared; nothing is guessed."""
+    df = strip_whitespace(raw)
+    df = format_dates(df, ["date"], date_format="%d/%m/%Y")
+    return format_flt(df, ["amount"], decimal=",")
 
 
-def validar(df: pd.DataFrame) -> pd.DataFrame:
-    """El gate: una carga sin error no es una carga buena."""
+def validate(df: pd.DataFrame) -> pd.DataFrame:
+    """The gate: a load with no error is not a good load."""
     if df.empty:
-        raise ValueError("La fuente llegó vacía")
-    nulos = df[["id_venta", "fecha", "ciudad", "monto"]].isna().sum()
-    if nulos.any():
-        raise ValueError(f"Valores vacíos: {nulos[nulos > 0].to_dict()}")
-    if df["id_venta"].duplicated().any():
-        raise ValueError("Hay id_venta repetidos")
+        raise ValueError("The source came in empty")
+    nulls = df[["sale_id", "date", "city", "amount"]].isna().sum()
+    if nulls.any():
+        raise ValueError(f"Empty values: {nulls[nulls > 0].to_dict()}")
+    if df["sale_id"].duplicated().any():
+        raise ValueError("There are duplicate sale_id values")
     return df
 
 
-def hasta_corte(df: pd.DataFrame, corte: date) -> pd.DataFrame:
-    """Solo lo ocurrido hasta el corte, con ese día completo."""
-    return df[df["fecha"] < pd.Timestamp(corte + timedelta(days=1))]
+def up_to_cutoff(df: pd.DataFrame, cutoff: date) -> pd.DataFrame:
+    """Only what happened up to the cutoff, including that whole day."""
+    return df[df["date"] < pd.Timestamp(cutoff + timedelta(days=1))]
 
 
-def resumir(df: pd.DataFrame) -> pd.DataFrame:
-    """Ventas por mes y ciudad."""
+def summarize(df: pd.DataFrame) -> pd.DataFrame:
+    """Sales by month and city."""
     return (
-        df.assign(mes=df["fecha"].dt.strftime("%Y-%m"))
-        .groupby(["mes", "ciudad"], as_index=False)
-        .agg(ventas=("id_venta", "count"), total=("monto", "sum"))
+        df.assign(month=df["date"].dt.strftime("%Y-%m"))
+        .groupby(["month", "city"], as_index=False)
+        .agg(sales=("sale_id", "count"), total=("amount", "sum"))
         .round({"total": 2})
     )
 
 
-def main(salida: Path = SALIDA, corte: date = CORTE) -> Path:
-    todas = validar(transformar(extraer()))
-    df = hasta_corte(todas, corte)
+def main(output: Path = OUTPUT, cutoff: date = CUTOFF) -> Path:
+    all_sales = validate(transform(extract()))
+    df = up_to_cutoff(all_sales, cutoff)
     if df.empty:
-        raise ValueError(f"No hay ventas hasta {corte}. No se generó ningún archivo.")
-    origen = describir_origen(INSUMO, corte)
-    salida.parent.mkdir(parents=True, exist_ok=True)
-    resumir(df).to_csv(salida, index=False)
-    guardar_origen(salida, origen)
-    print(f"✅ {len(df)} ventas hasta {corte} ({len(todas) - len(df)} posteriores) → {salida}")
-    return salida
+        raise ValueError(f"There are no sales up to {cutoff}. No file was generated.")
+    origin = describe_origin(SOURCE, cutoff)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    summarize(df).to_csv(output, index=False)
+    save_origin(output, origin)
+    print(f"✅ {len(df)} sales up to {cutoff} ({len(all_sales) - len(df)} later) → {output}")
+    return output

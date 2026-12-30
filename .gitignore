@@ -3,20 +3,20 @@ __pycache__/
 *.pyc
 .venv/
 
-# sandbox/: el contenido (experimentos) no se versiona, salvo su README y los notebooks
+# sandbox/: contents (experiments) are not committed, except its README and the notebooks
 sandbox/*
 !sandbox/README.md
 !sandbox/notebooks/
 
-# Salida del pipeline de ejemplo
-output/ejemplo/
+# Output of the example pipeline
+output/example/
 
-# Experimentos de MLflow (src/utils/experimentos.py). No van a git: inclúyelos en tus respaldos
-output/experimentos/
+# MLflow experiments (src/utils/experiments.py). Not in git: include them in your backups
+output/experiments/
 mlruns/
 mlflow.db
 
-# Cachés de herramientas
+# Tool caches
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/

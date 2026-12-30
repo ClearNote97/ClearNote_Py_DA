@@ -1,7 +1,7 @@
-# `data/other/` — archivos de datos
+# `data/other/` — data files
 
-Aquí viven los **archivos de datos de entrada** (las consultas a bases van en `data/sql/`):
+The **input data files** live here (database queries go in `data/sql/`):
 `.csv`, `.parquet`, `.xlsx`, `.json`, `.txt`, etc.
 
-- Es el **insumo** del análisis (el resultado va a `output/`).
-- Datos **sensibles o pesados**: no versionar — ajusta el `.gitignore` según lo exija el proyecto.
+- This is the **input** of the analysis (the result goes to `output/`).
+- **Sensitive or heavy** data: don't commit it — adjust `.gitignore` as the project requires.

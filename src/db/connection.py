@@ -1,8 +1,8 @@
-"""Fábrica de engines SQLAlchemy: una función por motor, con nombre propio.
+"""SQLAlchemy engine factory: one function per database engine, each with its own name.
 
-Las tres están activas; cada una carga su driver **al usarla**, así que el proyecto solo
-necesita instalado el grupo del motor que usa (`default-groups` en `pyproject.toml`).
-Las consultas viven en `data/sql/` y se ejecutan con `src/db/consultas.py`.
+All three are active; each one loads its driver **when you use it**, so the project only needs
+the group of the engine it uses installed (`default-groups` in `pyproject.toml`).
+Queries live in `data/sql/` and run with `src/db/queries.py`.
 """
 
 from __future__ import annotations
@@ -17,36 +17,36 @@ if TYPE_CHECKING:
     from sqlalchemy.engine import Engine
 
 
-def _requerir(modulo: str, grupo: str) -> ModuleType:
-    """Importa un módulo opcional o explica qué grupo encender."""
+def _require(module: str, group: str) -> ModuleType:
+    """Imports an optional module, or explains which group to turn on."""
     try:
-        return importlib.import_module(modulo)
+        return importlib.import_module(module)
     except ModuleNotFoundError as e:
         raise ModuleNotFoundError(
-            f"Falta '{e.name}': agrega \"{grupo}\" a default-groups en pyproject.toml "
-            "y corre `bash init.sh`"
+            f"'{e.name}' is missing: add \"{group}\" to default-groups in pyproject.toml "
+            "and run `bash init.sh`"
         ) from e
 
 
-def _verificar(*nombres: str) -> None:
-    """Exige que esas variables tengan valor (dice cuáles faltan, nunca su contenido)."""
-    faltan = [n for n in nombres if getattr(config, n) is None]
-    if faltan:
-        raise RuntimeError(f"Faltan variables en el .env: {', '.join(faltan)}")
+def _check(*names: str) -> None:
+    """Requires those variables to have a value (says which are missing, never their content)."""
+    missing = [n for n in names if getattr(config, n) is None]
+    if missing:
+        raise RuntimeError(f"Missing variables in .env: {', '.join(missing)}")
 
 
 # --- SQL Server ---------------------------------------------------------------
 def _odbc_value(value: object) -> str:
-    """Cita un valor del string ODBC: `{…}` duplicando `}` (protege `;`, `}` y `=`)."""
+    """Quotes an ODBC string value: `{…}`, doubling `}` (protects `;`, `}` and `=`)."""
     return "{" + str(value).replace("}", "}}") + "}"
 
 
 def mssql_connection_string() -> str:
-    """String ODBC exacto para SQL Server (función pura: testeable sin driver ni servidor).
+    """Exact ODBC string for SQL Server (pure function: testable without driver or server).
 
-    Sin `MSSQL_NAME` no se emite `DATABASE` → SQL Server usa la base por defecto del login.
+    Without `MSSQL_NAME`, no `DATABASE` is sent → SQL Server uses the login's default database.
     """
-    _verificar("MSSQL_HOST", "MSSQL_USER", "MSSQL_PASSWORD")
+    _check("MSSQL_HOST", "MSSQL_USER", "MSSQL_PASSWORD")
     server = str(config.MSSQL_HOST) + (f",{config.MSSQL_PORT}" if config.MSSQL_PORT else "")
     parts = [
         f"DRIVER={_odbc_value(config.MSSQL_DRIVER)}",
@@ -64,26 +64,26 @@ def mssql_connection_string() -> str:
 
 
 def get_engine_mssql() -> Engine:
-    """Engine de SQL Server, entregándole a pyodbc el string ODBC EXACTO con `creator=`.
+    """SQL Server engine that hands pyodbc the EXACT ODBC string through `creator=`.
 
-    No uses `URL.create(...)` ni `odbc_connect` aquí:
-    - `URL.create` sin base cae en el modo DSN de `mssql+pyodbc`, descarta el `DRIVER=` y
-      falla con **IM002**.
-    - `odbc_connect` cambia según la versión de SQLAlchemy (2.0 convierte un `+` de la
-      contraseña en espacio; 2.1 no).
+    Don't use `URL.create(...)` or `odbc_connect` here:
+    - `URL.create` without a database falls into the DSN mode of `mssql+pyodbc`, drops
+      `DRIVER=` and fails with **IM002**.
+    - `odbc_connect` behaves differently across SQLAlchemy versions (2.0 turns a `+` in the
+      password into a space; 2.1 doesn't).
     """
-    sa = _requerir("sqlalchemy", "mssql")
-    pyodbc = _requerir("pyodbc", "mssql")
+    sa = _require("sqlalchemy", "mssql")
+    pyodbc = _require("pyodbc", "mssql")
     conn_str = mssql_connection_string()
     return sa.create_engine("mssql+pyodbc://", creator=lambda: pyodbc.connect(conn_str))
 
 
 # --- PostgreSQL -----------------------------------------------------------------
 def get_engine_postgres() -> Engine:
-    """Engine de PostgreSQL (psycopg 3). `PG_PORT` y `PG_NAME` son opcionales."""
-    sa = _requerir("sqlalchemy", "postgres")
-    _requerir("psycopg", "postgres")
-    _verificar("PG_HOST", "PG_USER", "PG_PASSWORD")
+    """PostgreSQL engine (psycopg 3). `PG_PORT` and `PG_NAME` are optional."""
+    sa = _require("sqlalchemy", "postgres")
+    _require("psycopg", "postgres")
+    _check("PG_HOST", "PG_USER", "PG_PASSWORD")
     return sa.create_engine(
         sa.URL.create(
             "postgresql+psycopg",
@@ -98,10 +98,10 @@ def get_engine_postgres() -> Engine:
 
 # --- Oracle ---------------------------------------------------------------------
 def get_engine_oracle() -> Engine:
-    """Engine de Oracle en modo *thin* (sin Instant Client). `ORACLE_NAME` = service name."""
-    sa = _requerir("sqlalchemy", "oracle")
-    _requerir("oracledb", "oracle")
-    _verificar("ORACLE_HOST", "ORACLE_USER", "ORACLE_PASSWORD", "ORACLE_NAME")
+    """Oracle engine in *thin* mode (no Instant Client). `ORACLE_NAME` = service name."""
+    sa = _require("sqlalchemy", "oracle")
+    _require("oracledb", "oracle")
+    _check("ORACLE_HOST", "ORACLE_USER", "ORACLE_PASSWORD", "ORACLE_NAME")
     return sa.create_engine(
         sa.URL.create(
             "oracle+oracledb",

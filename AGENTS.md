@@ -1,58 +1,59 @@
 # AGENTS.md — ClearNote_Py_DA
 
-> **Entrada estándar que los agentes de IA auto-leen.** El **contrato de trabajo** (cómo colaboramos,
-> agnóstico de herramienta) vive en **[`README_AGENTS.md`](./README_AGENTS.md)** — léelo **primero**
-> (es una página) y de `docs/contrato/` abre solo el tema que tu tarea necesite.
-> Este archivo suma solo lo **específico de este proyecto**.
+> **Standard entry file that AI agents auto-read.** The **working contract** (how we collaborate,
+> tool-agnostic) lives in **[`README_AGENTS.md`](./README_AGENTS.md)** — read it **first**
+> (it is one page), and from `docs/contract/` open only the topic your task needs.
+> This file adds only what is **specific to this project**.
 
-## Los dos principios (rigen todo)
+## The two principles (they govern everything)
 
-- **💛 «Claridad es Cariño»** es el principio rector: si algo no se entiende a la primera, está sin terminar.
-- **🧩 Hipermodularidad** es la forma de construir: piezas pequeñas, de un solo propósito, con su prueba. Archivos de
-  200 líneas (tope 250); lo vigila `tests/test_estructura.py`.
+- **💛 "Claridad es Cariño"** (*Clarity is Care*) is the guiding principle: if something isn't understood on first read, it is
+  unfinished.
+- **🧩 Hypermodularity** is the way to build: small pieces, each with a single purpose and its own test. Files of
+  200 lines (cap 250); `tests/test_structure.py` watches this.
 
-Las reglas concretas están en [`principios.md`](./docs/contrato/principios.md). Tres más del contrato que conviene
-tener presentes desde el inicio:
+The concrete rules are in [`principles.md`](./docs/contract/principles.md). Three more from the contract that are worth
+keeping in mind from the start:
 
-- **Antes de cargar datos, diseñar tablas, calcular indicadores, dar accesos, manejar datos personales, entrenar modelos,
-  partir módulos, nombrar, o diseñar pantallas, gráficos y mensajes, lee [`docs/estandar/INICIO.md`](./docs/estandar/INICIO.md)**
-  y abre solo el tema que te sirva.
-- **Un «procede» autoriza una sola etapa**, salvo que el usuario diga expresamente lo contrario.
-- **Antes de entregar o cerrar versión, propón una junta de auditoría** ([cuándo y cómo](./docs/contrato/auditorias.md)).
+- **Before loading data, designing tables, calculating metrics, granting access, handling personal data, training models,
+  splitting modules, naming, or designing screens, charts and messages, read [`docs/standard/START.md`](./docs/standard/START.md)**
+  and open only the topic that helps you.
+- **A "go ahead" authorizes a single stage**, unless the user expressly says otherwise.
+- **Before delivering or closing a version, propose an audit board** ([when and how](./docs/contract/audits.md)).
 
-## Qué es este proyecto
+## What this project is
 
-Plantilla única para **analítica y ciencia de datos en Python**, con o sin SQL. Ver [`README.md`](./README.md).
+Single template for **analytics and data science in Python**, with or without SQL. See [`README.md`](./README.md).
 
-## Qué está encendido
+## What is on
 
-`default-groups` en `pyproject.toml` dice qué usa este proyecto (SQL, visualización, estadística, ML). No instales
-ni importes algo de un grupo apagado: propón encenderlo y espera el visto bueno.
+`default-groups` in `pyproject.toml` says what this project uses (SQL, visualization, statistics, ML). Do not install
+or import anything from a group that is off: propose turning it on and wait for approval.
 
-## Reglas específicas al trabajar aquí
+## Specific rules when working here
 
-- **Flujo:** `sandbox/` → `tests/` → `output/`. Nada entra a `output/` sin pasar el gate.
-- **Conversiones con `src/utils`**, con formato de fecha y decimal **declarados**. `errores="nulo"` solo por decisión
-  explícita, y se anota en la bitácora.
-- **SQL:** un `.sql` por propósito en `data/sql/`, ejecutado con `consultar()`. Valores siempre enlazados. En SQL Server
-  no cambies `creator=` por `URL.create()`: vuelve el error IM002.
-- **Cargas:** [`docs/estandar/temas/flujos.md`](./docs/estandar/temas/flujos.md). **Tablas e indicadores:**
-  [`docs/estandar/temas/modelo.md`](./docs/estandar/temas/modelo.md).
-- **Claves, accesos y datos personales:** [`docs/estandar/temas/seguridad.md`](./docs/estandar/temas/seguridad.md). **Modelos que
-  predicen:** [`docs/estandar/temas/modelos.md`](./docs/estandar/temas/modelos.md); cada corrida, con `src/utils/experimentos.py`.
-- **Gráficos, tableros e informes:** [`docs/estandar/temas/pantallas.md`](./docs/estandar/temas/pantallas.md) antes de diseñarlos.
-- **Decisiones** en `docs/bitacora-decisiones.md`; **columnas y procedencia** en `docs/diccionario-de-datos.md`.
+- **Flow:** `sandbox/` → `tests/` → `output/`. Nothing goes into `output/` without passing the gate.
+- **Conversions with `src/utils`**, with date and decimal formats **declared**. `errors="null"` only by explicit
+  decision, and it is recorded in the decision log.
+- **SQL:** one `.sql` per purpose in `data/sql/`, run with `run_query()`. Values always bound. In SQL Server,
+  do not change `creator=` to `URL.create()`: error IM002 comes back.
+- **Loads:** [`docs/standard/topics/data-flows.md`](./docs/standard/topics/data-flows.md). **Tables and metrics:**
+  [`docs/standard/topics/data-model.md`](./docs/standard/topics/data-model.md).
+- **Secrets, access and personal data:** [`docs/standard/topics/security.md`](./docs/standard/topics/security.md). **Predictive
+  models:** [`docs/standard/topics/predictive-models.md`](./docs/standard/topics/predictive-models.md); every run, with `src/utils/experiments.py`.
+- **Charts, dashboards and reports:** [`docs/standard/topics/screens.md`](./docs/standard/topics/screens.md) before designing them.
+- **Decisions** in `docs/decision-log.md`; **columns and provenance** in `docs/data-dictionary.md`.
 
-## Roster de agentes
+## Agent roster
 
-Declarado de forma agnóstica en **[`docs/agentes/`](./docs/agentes/)**. Si vas a trabajar con subagentes, materialízalos
-según `docs/agentes/README.md`; si ya existe uno para ese rol, **pregunta** antes de crearlo.
+Declared in a tool-agnostic way in **[`docs/agents/`](./docs/agents/)**. If you are going to work with subagents, materialize
+them following `docs/agents/README.md`; if one already exists for that role, **ask** before creating it.
 
-## Cómo correr (dentro del contenedor)
+## How to run (inside the container)
 
 ```bash
-bash init.sh                              # instala lo encendido (repetible)
-bash scripts/smoke-test.sh                # salud del proyecto
-uv run pytest                             # pruebas
+bash init.sh                              # installs what is on (repeatable)
+bash scripts/smoke-test.sh                # project health
+uv run pytest                             # tests
 uv run python -m scripts.run_pipeline     # pipeline
 ```

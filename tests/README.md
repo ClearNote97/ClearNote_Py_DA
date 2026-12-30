@@ -1,13 +1,14 @@
-# `tests/` — verificación formal (el gate)
+# `tests/` — formal verification (the gate)
 
-Pruebas con **pytest** que demuestran que algo funciona **antes** de darlo por bueno.
+**pytest** tests that show something works **before** you accept it.
 
-- **Sí se versiona.** Es la puerta entre el tanteo (`sandbox/`) y el entregable (`output/`).
-- Todo bug corregido lleva un test que lo **reproduce antes del fix**; cubrir happy path + edge + caso vacío.
-- Corren sin red ni base de datos: `uv run pytest`. La excepción es `test_sql_real.py`, que se omite salvo que
-  lo pidas (`PROBAR_SQL=mssql`) y usa las credenciales del `.env`.
-- `test_experimentos.py` necesita el grupo `mlflow`; si está apagado, se omite.
-- `test_estructura.py` vigila el tamaño de archivos y clases. Si adoptas la plantilla en un proyecto con archivos
-  largos, anótalos en `HEREDADOS`: desde ahí solo pueden encogerse.
-- `test_contrato.py` vigila `README_AGENTS.md` y `docs/contrato/`: enlaces, tamaño y que las reglas de siempre estén a la vista.
-- `test_estandar.py` vigila `docs/estandar/`: sin enlaces rotos, reglas sueltas ni archivos largos.
+- **It is committed.** It is the door between rough exploration (`sandbox/`) and the deliverable (`output/`).
+- Every fixed bug gets a test that **reproduces it before the fix**; cover the happy path + edge cases + empty case.
+- They run with no network or database: `uv run pytest`. The exception is `test_sql_real.py`, which is skipped unless
+  you ask for it (`RUN_SQL_TESTS=mssql`) and uses the credentials in `.env`.
+- `test_experiments.py` needs the `mlflow` group; if it is off, the test is skipped.
+- `test_structure.py` watches the size of files and classes. If you adopt the template in a project with long files,
+  list them in `LEGACY`: from then on they can only shrink.
+- `test_contract.py` watches `README_AGENTS.md` and `docs/contract/`: links, size, and that the rules that always apply
+  stay in plain sight.
+- `test_standard.py` watches `docs/standard/`: no broken links, loose rules or long files.

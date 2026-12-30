@@ -1,8 +1,8 @@
-# `data/sql/` — catálogo de consultas
+# `data/sql/` — query catalog
 
-Aquí viven **solo archivos `.sql`** (el SQL es *dato*, no código Python). Una consulta por archivo,
-con nombre autodescriptivo (`snake_case`, acción + objeto), para que listar la carpeta revele el
-repertorio sin abrir nada. Si tu proyecto no usa SQL, borra la carpeta.
+Only **`.sql` files** live here (SQL is *data*, not Python code). One query per file, with a
+self-descriptive name (`snake_case`, action + object), so that listing the folder shows what you have
+without opening anything. If your project doesn't use SQL, delete the folder.
 
-- Los valores variables son marcadores `:nombre`, documentados en la primera línea del archivo.
-- Se ejecutan con `consultar()` (`src/db/consultas.py`). Ver [`docs/contrato/sql.md`](../../docs/contrato/sql.md).
+- Variable values are `:name` markers, documented in the first line of the file.
+- They run with `run_query()` (`src/db/queries.py`). See [`docs/contract/sql.md`](../../docs/contract/sql.md).

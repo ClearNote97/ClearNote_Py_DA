@@ -1,25 +1,26 @@
-# src/utils — Utilidades transversales (pandas)
+# src/utils — Cross-cutting utilities (pandas)
 
-- `clean_whitespace.py` — normaliza espacios, vacíos → nulo, descarta filas vacías.
-- `format_variables.py` — fechas, enteros y decimales. Pide el formato (`date_format`, `timestamp_unit`, `decimal`) y
-  **falla si algo no convierte**; con `errores="nulo"` lo deja vacío y avisa cuántos fueron.
-- `index_management.py` — consolida identificadores únicos entre varios DataFrames.
-- `procedencia.py` — deja junto a cada entregable un `.origen.json`: insumo (con su huella, si es un archivo), fecha de corte,
-  corrida y versión del código. Si esa versión termina en `-dirty`, había cambios sin guardar en git.
-- `experimentos.py` — guarda cada corrida de un modelo en MLflow, con su origen, semilla y parámetros, también si falla. Grupo
-  `mlflow`. Para verlas: `uv run mlflow ui --backend-store-uri sqlite:///output/experimentos/mlflow.db`.
+- `clean_whitespace.py` — normalizes whitespace, empty → null, drops empty rows.
+- `format_variables.py` — dates, integers and decimals. It asks for the format (`date_format`, `timestamp_unit`, `decimal`)
+  and **fails if something does not convert**; with `errors="null"` it leaves it empty and says how many there were.
+- `index_management.py` — consolidates unique identifiers across several DataFrames.
+- `provenance.py` — leaves an `.origin.json` next to each deliverable: input (with its hash, if it is a file), cutoff date,
+  run and code version. If that version ends in `-dirty`, there were changes not yet committed to git.
+- `experiments.py` — saves every run of a model in MLflow, with its origin, seed and parameters, also if it fails. Group
+  `mlflow`. To see them: `uv run mlflow ui --backend-store-uri sqlite:///output/experiments/mlflow.db`.
 
 ```python
-datos = {"insumo": ruta, "corte": corte, "semilla": 7, "parametros": {"profundidad": 4}}
-with experimento("riesgo", **datos) as mlflow:
-    modelo = entrenar(...)
-    mlflow.log_metric("casos_que_se_escapan", 12)
-    mlflow.sklearn.log_model(modelo, name="modelo")
+data = {"source": path, "cutoff": cutoff, "seed": 7, "params": {"depth": 4}}
+with experiment("risk", **data) as mlflow:
+    model = train(...)
+    mlflow.log_metric("missed_cases", 12)
+    mlflow.sklearn.log_model(model, name="model")
 ```
 
-El modelo se guarda sin ejemplos con datos reales de personas ([CB-025](../../docs/estandar/reglas/CB-025.md)).
+The model is saved without examples containing real personal data ([CB-025](../../docs/standard/rules/CB-025.md)).
 
-**No vigila un modelo en uso** ([CB-036](../../docs/estandar/reglas/CB-036.md)): guarda las medidas, pero comparar y avisar se
-programa aparte. Si son muchas columnas, existe Evidently, una librería que compara los datos nuevos con los de entrenamiento.
+**It does not monitor a model in use** ([CB-036](../../docs/standard/rules/CB-036.md)): it saves the metrics, but comparing
+and alerting are programmed separately. If there are many columns, there is Evidently, a library that compares new data
+with the training data.
 
-Ninguna modifica el DataFrame que recibe.
+None of them modifies the DataFrame it receives.

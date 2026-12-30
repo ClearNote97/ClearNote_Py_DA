@@ -4,99 +4,99 @@ import pytest
 from src.utils.format_variables import format_dates, format_datetime, format_flt, format_int
 
 
-def col(valores, **kw):
-    return pd.DataFrame({"x": pd.Series(valores, **kw)})
+def col(values, **kw):
+    return pd.DataFrame({"x": pd.Series(values, **kw)})
 
 
-# --- Fechas -------------------------------------------------------------------
-def test_fecha_colombiana_no_se_invierte():
-    """Regresión: sin formato, 03/04/2026 quedaba como 4 de marzo, sin aviso."""
+# --- Dates -------------------------------------------------------------------
+def test_colombian_date_is_not_flipped():
+    """Regression: without a format, 03/04/2026 became 4 March, with no warning."""
     out = format_dates(col(["03/04/2026"]), ["x"], date_format="%d/%m/%Y")
     assert out["x"].tolist() == [pd.Timestamp(2026, 4, 3)]
 
 
-def test_texto_sin_formato_se_rechaza():
+def test_text_without_format_is_rejected():
     with pytest.raises(ValueError, match="date_format"):
         format_dates(col(["03/04/2026"]), ["x"])
 
 
-def test_numero_sin_unidad_se_rechaza():
-    """Regresión: un serial de Excel sin unidad quedaba en 1970."""
+def test_number_without_unit_is_rejected():
+    """Regression: an Excel serial without a unit ended up in 1970."""
     with pytest.raises(ValueError, match="timestamp_unit"):
         format_dates(col([46000]), ["x"])
 
 
 @pytest.mark.parametrize(
-    ("valor", "unidad"),
+    ("value", "unit"),
     [(46000.5, "excel"), (1765281600, "s"), (1765281600000, "ms")],
 )
-def test_numericos_con_unidad(valor, unidad):
-    out = format_datetime(col([valor]), ["x"], timestamp_unit=unidad)
+def test_numbers_with_unit(value, unit):
+    out = format_datetime(col([value]), ["x"], timestamp_unit=unit)
     assert out["x"].iloc[0] == pd.Timestamp("2025-12-09 12:00")
-    assert format_dates(col([valor]), ["x"], timestamp_unit=unidad)["x"].iloc[0] == pd.Timestamp(
+    assert format_dates(col([value]), ["x"], timestamp_unit=unit)["x"].iloc[0] == pd.Timestamp(
         "2025-12-09"
     )
 
 
-def test_fecha_invalida_dice_cual_es():
-    with pytest.raises(ValueError, match="1 de 3.*31/02/2026"):
+def test_invalid_date_says_which_one():
+    with pytest.raises(ValueError, match="1 of 3.*31/02/2026"):
         format_dates(col(["01/02/2026", "31/02/2026", None]), ["x"], date_format="%d/%m/%Y")
 
 
-def test_fecha_invalida_a_nulo_avisa():
-    with pytest.warns(UserWarning, match="quedan vacíos"):
+def test_invalid_date_to_null_warns():
+    with pytest.warns(UserWarning, match="left empty"):
         out = format_dates(
-            col(["01/02/2026", "ayer"]), ["x"], date_format="%d/%m/%Y", errores="nulo"
+            col(["01/02/2026", "yesterday"]), ["x"], date_format="%d/%m/%Y", errors="null"
         )
     assert out["x"].isna().tolist() == [False, True]
 
 
-def test_iso_y_columna_que_ya_es_fecha():
+def test_iso_and_column_that_is_already_a_date():
     out = format_datetime(col(["2026-01-05", "2026-01-05T08:30"]), ["x"], date_format="ISO8601")
     assert out["x"].iloc[1] == pd.Timestamp("2026-01-05 08:30")
     assert format_datetime(out, ["x"])["x"].equals(out["x"])
 
 
-# --- Números --------------------------------------------------------------------
-def test_entero_con_vacios():
+# --- Numbers --------------------------------------------------------------------
+def test_integer_with_empty_values():
     out = format_int(col(["1", " 2 ", None]), ["x"])
     assert str(out["x"].dtype) == "Int64"
     assert out["x"].tolist() == [1, 2, pd.NA]
 
 
-@pytest.mark.parametrize("malo", ["x", "1.5", "", "inf"])
-def test_un_entero_malo_no_pasa_en_silencio(malo):
-    """Regresión: con un solo valor malo, toda la columna quedaba como texto."""
-    with pytest.raises(ValueError, match="1 de 2"):
-        format_int(col(["1", malo]), ["x"])
+@pytest.mark.parametrize("bad", ["x", "1.5", "", "inf"])
+def test_a_bad_integer_does_not_pass_silently(bad):
+    """Regression: with a single bad value, the whole column stayed as text."""
+    with pytest.raises(ValueError, match="1 of 2"):
+        format_int(col(["1", bad]), ["x"])
     with pytest.warns(UserWarning):
-        out = format_int(col(["1", malo]), ["x"], errores="nulo")
+        out = format_int(col(["1", bad]), ["x"], errors="null")
     assert out["x"].tolist() == [1, pd.NA]
 
 
-@pytest.mark.parametrize("resto", [[], [None], ["x"]])
-def test_entero_largo_no_pierde_digitos(resto):
-    grande = 2**60 + 1
-    with pytest.warns(UserWarning) if resto == ["x"] else _sin_avisos():
-        out = format_int(col([str(grande), *resto]), ["x"], errores="nulo")
-    assert out["x"].iloc[0] == grande
+@pytest.mark.parametrize("rest", [[], [None], ["x"]])
+def test_long_integer_keeps_all_digits(rest):
+    big = 2**60 + 1
+    with pytest.warns(UserWarning) if rest == ["x"] else _no_warnings():
+        out = format_int(col([str(big), *rest]), ["x"], errors="null")
+    assert out["x"].iloc[0] == big
 
 
-def test_decimal_con_coma():
+def test_decimal_with_comma():
     out = format_flt(col(["1.234,56", "0,5", "-10", None]), ["x"], decimal=",")
     assert out["x"].dtype == "float64"
     assert out["x"].iloc[:3].tolist() == [1234.56, 0.5, -10.0]
     assert pd.isna(out["x"].iloc[3])
 
 
-@pytest.mark.parametrize(("valor", "decimal"), [("1,5", "."), ("1.5", ","), ("1.23,4", ",")])
-def test_decimal_ambiguo_se_rechaza(valor, decimal):
-    with pytest.raises(ValueError, match="no convierten a decimal"):
-        format_flt(col([valor]), ["x"], decimal=decimal)
+@pytest.mark.parametrize(("value", "decimal"), [("1,5", "."), ("1.5", ","), ("1.23,4", ",")])
+def test_ambiguous_decimal_is_rejected(value, decimal):
+    with pytest.raises(ValueError, match="could not be converted to decimal"):
+        format_flt(col([value]), ["x"], decimal=decimal)
 
 
-# --- Común ------------------------------------------------------------------------
-CASOS = [
+# --- Common ------------------------------------------------------------------------
+CASES = [
     (format_dates, {"date_format": "%d/%m/%Y"}),
     (format_datetime, {"date_format": "%d/%m/%Y"}),
     (format_int, {}),
@@ -104,34 +104,34 @@ CASOS = [
 ]
 
 
-@pytest.mark.parametrize(("funcion", "kw"), CASOS)
-def test_columna_inexistente(funcion, kw):
-    with pytest.raises(KeyError, match="no_existe"):
-        funcion(col(["1"]), ["no_existe"], **kw)
+@pytest.mark.parametrize(("func", "kw"), CASES)
+def test_missing_column(func, kw):
+    with pytest.raises(KeyError, match="does_not_exist"):
+        func(col(["1"]), ["does_not_exist"], **kw)
 
 
-@pytest.mark.parametrize(("funcion", "kw"), CASOS)
-@pytest.mark.parametrize("valores", [[], [None, None]])
-def test_vacio(funcion, kw, valores):
-    out = funcion(col(valores, dtype="object"), ["x"], **kw)
-    assert len(out) == len(valores)
+@pytest.mark.parametrize(("func", "kw"), CASES)
+@pytest.mark.parametrize("values", [[], [None, None]])
+def test_empty(func, kw, values):
+    out = func(col(values, dtype="object"), ["x"], **kw)
+    assert len(out) == len(values)
     assert out["x"].isna().all()
 
 
-@pytest.mark.parametrize(("funcion", "kw"), CASOS)
-def test_no_modifica_el_original(funcion, kw):
+@pytest.mark.parametrize(("func", "kw"), CASES)
+def test_does_not_modify_the_original(func, kw):
     df = col(["01/02/2026"]) if kw else col(["1"])
-    copia = df.copy()
-    funcion(df, ["x"], **kw)
-    pd.testing.assert_frame_equal(df, copia)
+    copy = df.copy()
+    func(df, ["x"], **kw)
+    pd.testing.assert_frame_equal(df, copy)
 
 
-def test_opcion_de_errores_invalida():
-    with pytest.raises(ValueError, match="errores"):
-        format_int(col(["1"]), ["x"], errores="ignorar")
+def test_invalid_errors_option():
+    with pytest.raises(ValueError, match="errors must be"):
+        format_int(col(["1"]), ["x"], errors="ignore")
 
 
-def _sin_avisos():
+def _no_warnings():
     import contextlib
 
     return contextlib.nullcontext()

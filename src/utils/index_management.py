@@ -1,56 +1,56 @@
-"""Consolidación de identificadores únicos entre varios DataFrames."""
+"""Consolidation of unique identifiers across several DataFrames."""
 
 from typing import Literal
 
 import pandas as pd
 
 
-def consolidar_ids_unicos(
+def consolidate_unique_ids(
     dataframes: list[pd.DataFrame],
     col_id: str = "ID",
     return_as: Literal["dataframe", "list", "set"] = "dataframe",
     set_index: bool = True,
 ) -> pd.DataFrame | list | set:
-    """Consolida los IDs únicos presentes en varios DataFrames.
+    """Consolidates the unique IDs found in several DataFrames.
 
     Parameters
     ----------
     dataframes : list of pd.DataFrame
-        DataFrames a consolidar.
+        DataFrames to consolidate.
     col_id : str, default 'ID'
-        Nombre de la columna con el identificador único.
+        Name of the column with the unique identifier.
     return_as : {'dataframe', 'list', 'set'}, default 'dataframe'
-        - 'dataframe': DataFrame con la columna de IDs.
-        - 'list': lista ordenada de IDs únicos.
-        - 'set': conjunto de IDs únicos.
+        - 'dataframe': DataFrame with the ID column.
+        - 'list': sorted list of unique IDs.
+        - 'set': set of unique IDs.
     set_index : bool, default True
-        Si es True y `return_as='dataframe'`, usa `col_id` como índice.
+        If True and `return_as='dataframe'`, uses `col_id` as the index.
 
     Returns
     -------
     pd.DataFrame, list or set
-        Según `return_as`.
+        Depends on `return_as`.
 
     Raises
     ------
     ValueError
-        Si `dataframes` está vacío o `return_as` no es válido.
+        If `dataframes` is empty or `return_as` is not valid.
     KeyError
-        Si algún DataFrame no tiene la columna `col_id`.
+        If any DataFrame lacks the `col_id` column.
     """
     if not dataframes:
-        raise ValueError("La lista de DataFrames está vacía")
+        raise ValueError("The list of DataFrames is empty")
 
     unique_ids: set = set()
     for df in dataframes:
         if col_id not in df.columns:
-            raise KeyError(f"La columna '{col_id}' no existe en uno de los DataFrames")
+            raise KeyError(f"Column '{col_id}' does not exist in one of the DataFrames")
         unique_ids |= set(df[col_id].dropna().unique())
 
     if return_as != "set" and len({isinstance(i, str) for i in unique_ids}) > 1:
-        raise TypeError(f"'{col_id}' mezcla texto y números: lee los identificadores como texto")
+        raise TypeError(f"'{col_id}' mixes text and numbers: read identifiers as text")
 
-    print(f"✅ Total de IDs únicos consolidados: {len(unique_ids)}")
+    print(f"✅ Total unique IDs consolidated: {len(unique_ids)}")
 
     if return_as == "set":
         return unique_ids
@@ -62,4 +62,4 @@ def consolidar_ids_unicos(
             df_result = df_result.set_index(col_id)
         return df_result
 
-    raise ValueError("return_as debe ser 'dataframe', 'list' o 'set'")
+    raise ValueError("return_as must be 'dataframe', 'list' or 'set'")

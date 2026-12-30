@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
 # =============================================================================
-# init.sh — Deja el entorno LISTO para trabajar (idempotente).
+# init.sh — Gets the environment READY to work (idempotent).
 # =============================================================================
-# Lo dispara el `postCreateCommand` del devcontainer al crear el contenedor. Córrelo también
-# a mano, dentro del contenedor, cada vez que cambies pyproject.toml (dependencias o grupos).
+# The devcontainer's `postCreateCommand` runs it when the container is created. Run it by hand too,
+# inside the container, every time you change pyproject.toml (dependencies or groups).
 #
-# Instala la base + los grupos de `default-groups` (pyproject.toml):
-#   • sin uv.lock (Estado 0) → lo genera con las versiones vigentes; commitéalo
-#   • con uv.lock (Estado N) → instala exactamente esas versiones; si pyproject.toml cambió,
-#                              actualiza el lock sin mover lo que ya estaba fijado
-# Al final corre el smoke-test, que informa pero no bloquea.
+# Installs the base + the groups in `default-groups` (pyproject.toml):
+#   • no uv.lock (State 0)   → generates it with the current versions; commit it
+#   • with uv.lock (State N) → installs exactly those versions; if pyproject.toml changed,
+#                              updates the lock without moving what was already pinned
+# At the end it runs the smoke test, which reports but does not block.
 # =============================================================================
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if ! command -v uv >/dev/null 2>&1; then
-  echo "✋ No encuentro uv. init.sh se corre DENTRO del contenedor (Reopen in Container)." >&2
+  echo "✋ I can't find uv. init.sh runs INSIDE the container (Reopen in Container)." >&2
   exit 1
 fi
 
-echo "▶ Dependencias (uv)"
+echo "▶ Dependencies (uv)"
 if [ -f uv.lock ] && uv lock --check >/dev/null 2>&1; then
   uv sync --locked
 else
   uv lock
   uv sync --locked
-  echo "  ℹ️  uv.lock es nuevo o cambió: commitéalo junto con pyproject.toml."
+  echo "  ℹ️  uv.lock is new or changed: commit it together with pyproject.toml."
 fi
 
-echo "▶ Salud del proyecto"
-bash scripts/smoke-test.sh || echo "⚠️  smoke-test con hallazgos (no bloquea)"
+echo "▶ Project health"
+bash scripts/smoke-test.sh || echo "⚠️  smoke test has findings (does not block)"

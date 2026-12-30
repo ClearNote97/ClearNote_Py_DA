@@ -1,10 +1,10 @@
-"""Conversión de formatos de variables (fechas, enteros, decimales).
+"""Format conversion for variables (dates, integers, decimals).
 
-Por defecto **fallan de forma visible**: si un valor no convierte, se lanza `ValueError` con
-la columna, cuántos valores fallan y algunos ejemplos. Para aceptar la pérdida a propósito,
-`errores="nulo"` deja esos valores vacíos y emite un aviso con el conteo.
+By default they **fail loudly**: if a value does not convert, `ValueError` is raised with the
+column, how many values fail and a few examples. To accept the loss on purpose,
+`errors="null"` leaves those values empty and issues a warning with the count.
 
-Ninguna función modifica el DataFrame original. Una columna que no existe lanza `KeyError`.
+No function modifies the original DataFrame. A column that does not exist raises `KeyError`.
 """
 
 import warnings
@@ -15,68 +15,68 @@ import numpy as np
 import pandas as pd
 
 TimestampUnit = Literal["ms", "s", "excel"]
-Errores = Literal["error", "nulo"]
+Errors = Literal["error", "null"]
 Decimal = Literal[".", ","]
 
 
-def _reportar(serie: pd.Series, malos: pd.Series, destino: str, errores: Errores) -> None:
-    """Lanza (o avisa, con `errores="nulo"`) si hay valores que no convirtieron."""
-    if errores not in ("error", "nulo"):
-        raise ValueError('errores debe ser "error" o "nulo"')
-    if not malos.any():
+def _report(series: pd.Series, bad: pd.Series, target: str, errors: Errors) -> None:
+    """Raises (or warns, with `errors="null"`) if some values did not convert."""
+    if errors not in ("error", "null"):
+        raise ValueError('errors must be "error" or "null"')
+    if not bad.any():
         return
-    ejemplos = serie[malos].drop_duplicates().head(5).tolist()
-    mensaje = (
-        f"Columna '{serie.name}': {int(malos.sum())} de {len(serie)} valores "
-        f"no convierten a {destino}. Ejemplos: {ejemplos}"
+    examples = series[bad].drop_duplicates().head(5).tolist()
+    message = (
+        f"Column '{series.name}': {int(bad.sum())} of {len(series)} values "
+        f"could not be converted to {target}. Examples: {examples}"
     )
-    if errores == "error":
-        raise ValueError(mensaje)
-    warnings.warn(f"{mensaje} (quedan vacíos)", stacklevel=4)
+    if errors == "error":
+        raise ValueError(message)
+    warnings.warn(f"{message} (left empty)", stacklevel=4)
 
 
-def _convertir(
-    df: pd.DataFrame, columns: list[str], funcion: Callable[[pd.Series], pd.Series]
+def _convert(
+    df: pd.DataFrame, columns: list[str], func: Callable[[pd.Series], pd.Series]
 ) -> pd.DataFrame:
-    """Aplica `funcion` a cada columna sobre una copia."""
-    faltantes = [c for c in columns if c not in df.columns]
-    if faltantes:
-        raise KeyError(f"Columnas que no existen: {faltantes}. Disponibles: {list(df.columns)}")
-    return df.assign(**{c: funcion(df[c]) for c in columns})
+    """Applies `func` to each column, on a copy."""
+    missing = [c for c in columns if c not in df.columns]
+    if missing:
+        raise KeyError(f"Columns that do not exist: {missing}. Available: {list(df.columns)}")
+    return df.assign(**{c: func(df[c]) for c in columns})
 
 
-def _a_datetime(
-    serie: pd.Series,
+def _to_datetime(
+    series: pd.Series,
     date_format: str | None,
     timestamp_unit: TimestampUnit | None,
-    errores: Errores,
+    errors: Errors,
 ) -> pd.Series:
-    if pd.api.types.is_datetime64_any_dtype(serie):
-        return serie
-    if serie.isna().all():  # columna vacía: no hay formato que adivinar
-        return pd.Series(pd.NaT, index=serie.index, name=serie.name, dtype="datetime64[us]")
+    if pd.api.types.is_datetime64_any_dtype(series):
+        return series
+    if series.isna().all():  # empty column: no format to guess
+        return pd.Series(pd.NaT, index=series.index, name=series.name, dtype="datetime64[us]")
 
-    if pd.api.types.is_numeric_dtype(serie):
+    if pd.api.types.is_numeric_dtype(series):
         if timestamp_unit not in ("ms", "s", "excel"):
             raise ValueError(
-                f"Columna '{serie.name}': es numérica, indica timestamp_unit "
-                '("excel" para seriales de Excel, "s" o "ms" para epoch)'
+                f"Column '{series.name}': it is numeric, set timestamp_unit "
+                '("excel" for Excel serials, "s" or "ms" for epoch)'
             )
         if timestamp_unit == "excel":
-            fechas = pd.to_datetime(serie, unit="D", origin="1899-12-30", errors="coerce")
-            fechas = fechas.dt.round("s")  # el serial es decimal: 0.5 días no siempre es exacto
+            dates = pd.to_datetime(series, unit="D", origin="1899-12-30", errors="coerce")
+            dates = dates.dt.round("s")  # the serial is a float: 0.5 days is not always exact
         else:
-            fechas = pd.to_datetime(serie, unit=timestamp_unit, errors="coerce")
+            dates = pd.to_datetime(series, unit=timestamp_unit, errors="coerce")
     else:
         if not date_format:
             raise ValueError(
-                f"Columna '{serie.name}': indica date_format. Sin él, 03/04/2026 puede leerse "
-                'como 3 de abril o como 4 de marzo. Ejemplos: "%d/%m/%Y", "%Y-%m-%d", "ISO8601"'
+                f"Column '{series.name}': set date_format. Without it, 03/04/2026 can be read "
+                'as 3 April or as 4 March. Examples: "%d/%m/%Y", "%Y-%m-%d", "ISO8601"'
             )
-        fechas = pd.to_datetime(serie, format=date_format, errors="coerce")
+        dates = pd.to_datetime(series, format=date_format, errors="coerce")
 
-    _reportar(serie, fechas.isna() & serie.notna(), "fecha", errores)
-    return fechas
+    _report(series, dates.isna() & series.notna(), "date", errors)
+    return dates
 
 
 def format_dates(
@@ -84,20 +84,20 @@ def format_dates(
     columns: list[str],
     date_format: str | None = None,
     timestamp_unit: TimestampUnit | None = None,
-    errores: Errores = "error",
+    errors: Errors = "error",
 ) -> pd.DataFrame:
-    """Convierte columnas a fecha, **descartando la hora** (queda a medianoche).
+    """Converts columns to date, **dropping the time** (it becomes midnight).
 
-    - `date_format`: obligatorio en columnas de texto (`"%d/%m/%Y"`, `"ISO8601"`…).
-    - `timestamp_unit`: obligatorio en columnas numéricas — `"ms"`, `"s"` o `"excel"`.
-    - `errores`: `"error"` (por defecto) lanza; `"nulo"` deja vacío y avisa.
+    - `date_format`: required for text columns (`"%d/%m/%Y"`, `"ISO8601"`…).
+    - `timestamp_unit`: required for numeric columns — `"ms"`, `"s"` or `"excel"`.
+    - `errors`: `"error"` (default) raises; `"null"` leaves empty and warns.
 
-    Para conservar la hora, usa `format_datetime`.
+    To keep the time, use `format_datetime`.
     """
-    return _convertir(
+    return _convert(
         df,
         columns,
-        lambda s: _a_datetime(s, date_format, timestamp_unit, errores).dt.normalize(),
+        lambda s: _to_datetime(s, date_format, timestamp_unit, errors).dt.normalize(),
     )
 
 
@@ -106,62 +106,62 @@ def format_datetime(
     columns: list[str],
     date_format: str | None = None,
     timestamp_unit: TimestampUnit | None = None,
-    errores: Errores = "error",
+    errors: Errors = "error",
 ) -> pd.DataFrame:
-    """Igual que `format_dates`, pero **conservando la hora**."""
-    return _convertir(df, columns, lambda s: _a_datetime(s, date_format, timestamp_unit, errores))
+    """Same as `format_dates`, but **keeping the time**."""
+    return _convert(df, columns, lambda s: _to_datetime(s, date_format, timestamp_unit, errors))
 
 
-def _a_numero(serie: pd.Series, decimal: Decimal, destino: str, errores: Errores) -> pd.Series:
+def _to_number(series: pd.Series, decimal: Decimal, target: str, errors: Errors) -> pd.Series:
     if decimal not in (".", ","):
-        raise ValueError('decimal debe ser "." o ","')
-    if pd.api.types.is_numeric_dtype(serie):
-        return serie
-    texto = serie.astype("string").str.strip()
+        raise ValueError('decimal must be "." or ","')
+    if pd.api.types.is_numeric_dtype(series):
+        return series
+    text = series.astype("string").str.strip()
     if decimal == ",":
-        # 1.234.567,89 → 1234567.89. El punto solo se quita si separa miles: "1.5" no es 15.
-        valido = texto.str.fullmatch(r"[+-]?(\d+|\d{1,3}(\.\d{3})+)(,\d+)?").fillna(False)
-        limpio = texto.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
-        texto = limpio.where(valido)
-    malos = pd.to_numeric(texto, errors="coerce").isna() & serie.notna()
-    _reportar(serie, malos, destino, errores)
-    # Segunda pasada solo con lo válido: un entero largo no pasa por float (perdería dígitos)
-    return pd.to_numeric(texto.mask(malos), dtype_backend="numpy_nullable")
+        # 1.234.567,89 → 1234567.89. Dots are removed only as thousands separators: "1.5" is not 15.
+        valid = text.str.fullmatch(r"[+-]?(\d+|\d{1,3}(\.\d{3})+)(,\d+)?").fillna(False)
+        cleaned = text.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+        text = cleaned.where(valid)
+    bad = pd.to_numeric(text, errors="coerce").isna() & series.notna()
+    _report(series, bad, target, errors)
+    # Second pass with valid values only: a long integer must not go through float (loses digits)
+    return pd.to_numeric(text.mask(bad), dtype_backend="numpy_nullable")
 
 
 def format_int(
-    df: pd.DataFrame, columns: list[str], decimal: Decimal = ".", errores: Errores = "error"
+    df: pd.DataFrame, columns: list[str], decimal: Decimal = ".", errors: Errors = "error"
 ) -> pd.DataFrame:
-    """Convierte columnas a entero **nullable** (`Int64`). Un valor con decimales no convierte.
+    """Converts columns to a **nullable** integer (`Int64`). A value with decimals does not convert.
 
-    Los identificadores (cédulas, códigos) son texto: no los pases por aquí.
+    Identifiers (ID numbers, codes) are text: don't pass them through here.
     """
 
-    def convertir(serie: pd.Series) -> pd.Series:
-        numero = _a_numero(serie, decimal, "entero", errores)
-        if pd.api.types.is_float_dtype(numero):
-            valores = numero.to_numpy(dtype="float64", na_value=np.nan)
-            entero = np.isfinite(valores) & (np.floor(valores) == valores)
-            malos = pd.Series(~entero, index=serie.index) & numero.notna()
-            _reportar(serie, malos, "entero", errores)
-            numero = numero.mask(malos)
-        return numero.astype("Int64")
+    def convert(series: pd.Series) -> pd.Series:
+        number = _to_number(series, decimal, "integer", errors)
+        if pd.api.types.is_float_dtype(number):
+            values = number.to_numpy(dtype="float64", na_value=np.nan)
+            is_whole = np.isfinite(values) & (np.floor(values) == values)
+            bad = pd.Series(~is_whole, index=series.index) & number.notna()
+            _report(series, bad, "integer", errors)
+            number = number.mask(bad)
+        return number.astype("Int64")
 
-    return _convertir(df, columns, convertir)
+    return _convert(df, columns, convert)
 
 
 def format_flt(
-    df: pd.DataFrame, columns: list[str], decimal: Decimal = ".", errores: Errores = "error"
+    df: pd.DataFrame, columns: list[str], decimal: Decimal = ".", errors: Errors = "error"
 ) -> pd.DataFrame:
-    """Convierte columnas a decimal (`float64`).
+    """Converts columns to decimal (`float64`).
 
-    Con `decimal=","` lee el formato colombiano: `1.234,56` → `1234.56`.
+    With `decimal=","` it reads the Colombian format: `1.234,56` → `1234.56`.
     """
 
-    def convertir(serie: pd.Series) -> pd.Series:
-        numero = _a_numero(serie, decimal, "decimal", errores)
+    def convert(series: pd.Series) -> pd.Series:
+        number = _to_number(series, decimal, "decimal", errors)
         return pd.Series(
-            numero.to_numpy(dtype="float64", na_value=np.nan), index=serie.index, name=serie.name
+            number.to_numpy(dtype="float64", na_value=np.nan), index=series.index, name=series.name
         )
 
-    return _convertir(df, columns, convertir)
+    return _convert(df, columns, convert)

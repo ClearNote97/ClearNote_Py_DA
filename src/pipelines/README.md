@@ -1,9 +1,9 @@
-# src/pipelines — Flujos de datos
+# src/pipelines — Data flows
 
-Extraer (archivo o `consultar()`) → transformar (`utils/`) → validar → aplicar la fecha de corte → guardar en `output/`, con su
-origen al lado.
-`main_pipeline.py` es un **ejemplo que corre** con datos sintéticos: reemplázalo por el tuyo.
-Lo estable vive aquí; el tanteo, en `sandbox/`.
+Extract (file or `run_query()`) → transform (`utils/`) → validate → apply the cutoff date → save to `output/`, with its
+origin next to it.
+`main_pipeline.py` is a **working example** with synthetic data: replace it with yours.
+What is stable lives here; rough exploration goes in `sandbox/`.
 
-Antes de escribir una carga, lee [flujos de datos](../../docs/estandar/temas/flujos.md): repetir sin duplicar, qué hacer con las
-filas malas o tardías y cómo dejar anotado el origen.
+Before you write a load, read [data flows](../../docs/standard/topics/data-flows.md): repeating without duplicating, what to
+do with bad or late rows, and how to record the origin.

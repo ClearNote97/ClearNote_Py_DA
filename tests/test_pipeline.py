@@ -7,50 +7,50 @@ import pytest
 from src.pipelines import main_pipeline as p
 
 
-def test_de_punta_a_punta(tmp_path):
-    salida = p.main(tmp_path / "nueva" / "resumen.csv")
-    out = pd.read_csv(salida)
-    assert out["ventas"].sum() == 200  # la fila vacía se descarta, ninguna venta se pierde
-    assert set(out["ciudad"]) == {"Bogotá", "Cali", "Neiva", "Santa Marta"}
-    assert set(out["mes"]) == {"2026-01", "2026-02", "2026-03"}
+def test_end_to_end(tmp_path):
+    output = p.main(tmp_path / "new" / "summary.csv")
+    out = pd.read_csv(output)
+    assert out["sales"].sum() == 200  # the empty row is dropped, no sale is lost
+    assert set(out["city"]) == {"Bogotá", "Cali", "Neiva", "Santa Marta"}
+    assert set(out["month"]) == {"2026-01", "2026-02", "2026-03"}
     assert out["total"].min() > 10_000
 
 
-def test_el_resultado_dice_de_donde_salio(tmp_path):
-    salida = p.main(tmp_path / "resumen.csv", corte=date(2026, 2, 28))
-    origen = json.loads((tmp_path / "resumen.csv.origen.json").read_text(encoding="utf-8"))
-    assert origen["entregable"] == salida.name
-    assert origen["insumo"] == p.INSUMO
-    assert origen["fecha_de_corte"] == "2026-02-28"
-    assert origen["corrida"] and origen["version_del_codigo"]
+def test_the_result_says_where_it_came_from(tmp_path):
+    output = p.main(tmp_path / "summary.csv", cutoff=date(2026, 2, 28))
+    origin = json.loads((tmp_path / "summary.csv.origin.json").read_text(encoding="utf-8"))
+    assert origin["deliverable"] == output.name
+    assert origin["source"] == p.SOURCE
+    assert origin["cutoff_date"] == "2026-02-28"
+    assert origin["run_at"] and origin["code_version"]
 
 
-def test_el_corte_se_aplica_y_repetirlo_da_lo_mismo(tmp_path):
-    primera = p.main(tmp_path / "a.csv", corte=date(2026, 2, 28)).read_bytes()
-    assert set(pd.read_csv(tmp_path / "a.csv")["mes"]) == {"2026-01", "2026-02"}
-    assert p.main(tmp_path / "a.csv", corte=date(2026, 2, 28)).read_bytes() == primera
+def test_the_cutoff_applies_and_repeating_gives_the_same(tmp_path):
+    first = p.main(tmp_path / "a.csv", cutoff=date(2026, 2, 28)).read_bytes()
+    assert set(pd.read_csv(tmp_path / "a.csv")["month"]) == {"2026-01", "2026-02"}
+    assert p.main(tmp_path / "a.csv", cutoff=date(2026, 2, 28)).read_bytes() == first
 
 
-def test_el_dia_del_corte_entra_completo():
-    ventas = pd.DataFrame({"fecha": pd.to_datetime(["2026-02-28 18:30", "2026-03-01 00:00"])})
-    assert len(p.hasta_corte(ventas, date(2026, 2, 28))) == 1
+def test_the_cutoff_day_is_included_in_full():
+    sales = pd.DataFrame({"date": pd.to_datetime(["2026-02-28 18:30", "2026-03-01 00:00"])})
+    assert len(p.up_to_cutoff(sales, date(2026, 2, 28))) == 1
 
 
-def test_un_corte_sin_ventas_se_dice_y_no_deja_archivo(tmp_path):
-    with pytest.raises(ValueError, match="No hay ventas hasta 2025-12-31"):
-        p.main(tmp_path / "a.csv", corte=date(2025, 12, 31))
+def test_a_cutoff_without_sales_is_reported_and_leaves_no_file(tmp_path):
+    with pytest.raises(ValueError, match="There are no sales up to 2025-12-31"):
+        p.main(tmp_path / "a.csv", cutoff=date(2025, 12, 31))
     assert not list(tmp_path.iterdir())
 
 
 @pytest.mark.parametrize(
-    ("dano", "mensaje"),
+    ("damage", "message"),
     [
-        (lambda d: d.iloc[0:0], "vacía"),
-        (lambda d: d.assign(monto=None), "monto"),
-        (lambda d: pd.concat([d, d]), "repetidos"),
+        (lambda d: d.iloc[0:0], "empty"),
+        (lambda d: d.assign(amount=None), "amount"),
+        (lambda d: pd.concat([d, d]), "duplicate"),
     ],
 )
-def test_el_gate_detiene_datos_malos(dano, mensaje):
-    bueno = p.transformar(p.extraer())
-    with pytest.raises(ValueError, match=mensaje):
-        p.validar(dano(bueno))
+def test_the_gate_stops_bad_data(damage, message):
+    good = p.transform(p.extract())
+    with pytest.raises(ValueError, match=message):
+        p.validate(damage(good))
