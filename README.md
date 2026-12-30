@@ -109,7 +109,7 @@ cd new_name
 ### 4. Initialize your own repository *(optional)*
 
 ```bash
-git init
+git init -b main
 git add .
 git commit -m "Initial project based on the ClearNote Py DA template"
 ```
@@ -144,7 +144,8 @@ With `--cutoff 2026-02-28` it runs up to a different date.
 
 > **When you start your own work**, replace `src/pipelines/main_pipeline.py` and delete `tests/test_pipeline.py`,
 > `tests/test_sql_real.py`, `data/sql/sales_by_period.sql` and the `all-groups` job in
-> `.github/workflows/tests.yml`: they are the example.
+> `.github/workflows/tests.yml`: they are the example. In your pipeline keep the names `CUTOFF` and `main(cutoff=…)`, which
+> `scripts/run_pipeline.py` uses. If you connect to a database, test the connection before you delete `test_sql_real.py`.
 
 ---
 
@@ -305,7 +306,7 @@ checked). Each folder has its own `README.md` explaining its role. The full dyna
 **Committed:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
 `uv.lock` when it exists, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, the `README.md` of each folder.
 
-**Not committed:** `.venv/`, caches, `.env`, `output/example/` and the **contents** of `sandbox/`, except its notebooks. Details in
+**Not committed:** `.venv/`, caches, `.env`, `output/example/`, `output/experiments/` (runs and trained models) and the **contents** of `sandbox/`, except its notebooks. Details in
 [`.gitignore`](./.gitignore).
 
 > `.env` is **never** committed. Use `.env.example` as a reference and create your local `.env`.

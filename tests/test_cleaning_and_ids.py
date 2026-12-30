@@ -15,6 +15,11 @@ def test_cleans_names_cells_and_empty_rows():
     pd.testing.assert_frame_equal(df, copy)
 
 
+def test_cleans_categories():
+    df = pd.DataFrame({"c": pd.Categorical([" a", "b ", None])})
+    assert strip_whitespace(df)["c"].tolist() == ["a", "b"]
+
+
 def test_clean_empty_dataframe():
     assert strip_whitespace(pd.DataFrame()).empty
 

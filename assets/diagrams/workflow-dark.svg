@@ -11,7 +11,7 @@
 <text x="58.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Start</text>
 <text x="58.0" y="226" font-size="14" fill="#9DA7B3">Turn on what you use</text>
 <text x="58.0" y="246" font-size="14" fill="#9DA7B3">and open container</text>
-<rect x="58.0" y="262" width="115.6" height="28" rx="7" fill="#21262D"/><text x="115.8" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">pyproject.toml</text>
+<rect x="58.0" y="262" width="115.6" height="28" rx="7" fill="#21262D"/><text x="115.8" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">pyproject.toml</text>
 <line x1="208.0" y1="210.0" x2="224.0" y2="210.0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M219.0 205.0 L225.0 210.0 L219.0 215.0" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="231.0" y="112" width="165.0" height="196" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="231.0" y="112" width="165.0" height="5" rx="2.5" fill="#0F766E"/>
@@ -19,7 +19,7 @@
 <text x="249.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Inputs</text>
 <text x="249.0" y="226" font-size="14" fill="#9DA7B3">Files, SQL queries</text>
 <text x="249.0" y="246" font-size="14" fill="#9DA7B3">or both</text>
-<rect x="249.0" y="262" width="49.0" height="28" rx="7" fill="#21262D"/><text x="273.5" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">data/</text>
+<rect x="249.0" y="262" width="49.0" height="28" rx="7" fill="#21262D"/><text x="273.5" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">data/</text>
 <line x1="399.0" y1="210.0" x2="415.0" y2="210.0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M410.0 205.0 L416.0 210.0 L410.0 215.0" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="422.0" y="112" width="165.0" height="196" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="422.0" y="112" width="165.0" height="5" rx="2.5" fill="#0F766E"/>
@@ -27,7 +27,7 @@
 <text x="440.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Explore</text>
 <text x="440.0" y="226" font-size="14" fill="#9DA7B3">Try things freely:</text>
 <text x="440.0" y="246" font-size="14" fill="#9DA7B3">notebooks and trials</text>
-<rect x="440.0" y="262" width="129.0" height="28" rx="7" fill="#21262D"/><text x="504.5" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">sandbox/</text>
+<rect x="440.0" y="262" width="71.2" height="28" rx="7" fill="#21262D"/><text x="475.6" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">sandbox/</text>
 <line x1="590.0" y1="210.0" x2="606.0" y2="210.0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M601.0 205.0 L607.0 210.0 L601.0 215.0" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="613.0" y="112" width="165.0" height="196" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="613.0" y="112" width="165.0" height="5" rx="2.5" fill="#0F766E"/>
@@ -35,7 +35,7 @@
 <text x="631.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Consolidate</text>
 <text x="631.0" y="226" font-size="14" fill="#9DA7B3">What works becomes</text>
 <text x="631.0" y="246" font-size="14" fill="#9DA7B3">reusable code</text>
-<rect x="631.0" y="262" width="41.6" height="28" rx="7" fill="#21262D"/><text x="651.8" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">src/</text>
+<rect x="631.0" y="262" width="41.6" height="28" rx="7" fill="#21262D"/><text x="651.8" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">src/</text>
 <line x1="781.0" y1="210.0" x2="797.0" y2="210.0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M792.0 205.0 L798.0 210.0 L792.0 215.0" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="804.0" y="112" width="165.0" height="196" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="804.0" y="112" width="165.0" height="5" rx="2.5" fill="#0F766E"/>
@@ -43,7 +43,7 @@
 <text x="822.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Verify</text>
 <text x="822.0" y="226" font-size="14" fill="#9DA7B3">The gate: counts,</text>
 <text x="822.0" y="246" font-size="14" fill="#9DA7B3">coverage and tests</text>
-<rect x="822.0" y="262" width="56.4" height="28" rx="7" fill="#21262D"/><text x="850.2" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">tests/</text>
+<rect x="822.0" y="262" width="56.4" height="28" rx="7" fill="#21262D"/><text x="850.2" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">tests/</text>
 <line x1="972.0" y1="210.0" x2="988.0" y2="210.0" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/><path d="M983.0 205.0 L989.0 210.0 L983.0 215.0" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="995.0" y="112" width="165.0" height="196" rx="14" fill="#161B22" stroke="#30363D"/>
 <rect x="995.0" y="112" width="165.0" height="5" rx="2.5" fill="#0F766E"/>
@@ -51,17 +51,17 @@
 <text x="1013.0" y="200" font-size="19" font-weight="700" fill="#E6EDF3">Deliver</text>
 <text x="1013.0" y="226" font-size="14" fill="#9DA7B3">Only what is checked,</text>
 <text x="1013.0" y="246" font-size="14" fill="#9DA7B3">ready to use</text>
-<rect x="1013.0" y="262" width="63.8" height="28" rx="7" fill="#21262D"/><text x="1044.9" y="281" text-anchor="middle" font-size="12.5" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">output/</text>
+<rect x="1013.0" y="262" width="63.8" height="28" rx="7" fill="#21262D"/><text x="1044.9" y="281" text-anchor="middle" font-size="12.3" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" fill="#E6EDF3">output/</text>
 <path d="M886.5 312 C886.5 358 504.5 358 504.5 318" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/><path d="M499.5 324 L504.5 317 L509.5 324" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="695.5" y="372" text-anchor="middle" font-size="13.5" font-style="italic" fill="#9DA7B3">fails the gate: back to the sandbox, and noted in the decision log</text>
 <text x="40" y="412" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#0F766E">WHAT GETS DOCUMENTED</text><line x1="252" y1="408" x2="1160" y2="408" stroke="#3D444D" stroke-dasharray="2 5" stroke-linecap="round"/>
 <rect x="231.0" y="428" width="165.0" height="86" rx="12" fill="#0D2125" stroke="#0F766E" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="245.0" y="453" font-size="12.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">docs/</text>
-<text x="245.0" y="470" font-size="10.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">data-dictionary.md</text>
+<text x="245.0" y="470" font-size="12.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">data-dictionary.md</text>
 <text x="245.0" y="501" font-size="12.5" fill="#9DA7B3">columns, provenance</text>
 <rect x="422.0" y="428" width="165.0" height="86" rx="12" fill="#0D2125" stroke="#0F766E" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="436.0" y="453" font-size="12.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">docs/</text>
-<text x="436.0" y="470" font-size="10.4" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">decision-log.md</text>
+<text x="436.0" y="470" font-size="12.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">decision-log.md</text>
 <text x="436.0" y="501" font-size="12.5" fill="#9DA7B3">what was tried and why</text>
 <rect x="613.0" y="428" width="165.0" height="86" rx="12" fill="#0D2125" stroke="#0F766E" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="627.0" y="453" font-size="12.0" font-family="'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-weight="600" fill="#E6EDF3">README.md</text>

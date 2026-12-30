@@ -1,7 +1,6 @@
 # Agent roster — master index (ClearNote_Py_DA · Data analysis)
 
-Roster **adapted to a data template** (propagated from `ClearNote_Dev`). Here the **data family** dominates;
-the app core does not apply. The *how* of the format and the materialization is in [`README.md`](./README.md).
+Roster of a data template: the **data family** is the center. The *how* of the format and the materialization is in [`README.md`](./README.md).
 
 > **Activation on demand:** the `lead-architect` decides which agents are materialized according to the real work;
 > not all by default.

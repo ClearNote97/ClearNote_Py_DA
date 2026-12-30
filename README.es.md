@@ -107,7 +107,7 @@ cd nuevo_nombre
 ### 4. Inicializa tu propio repositorio *(opcional)*
 
 ```bash
-git init
+git init -b main
 git add .
 git commit -m "Proyecto inicial basado en la plantilla ClearNote Py DA"
 ```
@@ -141,8 +141,9 @@ Al lado queda `sales_by_month.csv.origin.json`, que dice de qué insumo, fecha d
 Con `--cutoff 2026-02-28` se corre hasta otra fecha.
 
 > **Al empezar lo tuyo**, reemplaza `src/pipelines/main_pipeline.py` y borra `tests/test_pipeline.py`,
-> `tests/test_sql_real.py`, `data/sql/sales_by_period.sql` y el job `todos-los-grupos` de
-> `.github/workflows/tests.yml`: son el ejemplo.
+> `tests/test_sql_real.py`, `data/sql/sales_by_period.sql` y el job `all-groups` de
+> `.github/workflows/tests.yml`: son el ejemplo. En tu pipeline conserva los nombres `CUTOFF` y `main(cutoff=…)`, que usa
+> `scripts/run_pipeline.py`. Si te conectas a una base, prueba la conexión antes de borrar `test_sql_real.py`.
 
 ---
 
@@ -233,9 +234,9 @@ from src.db.queries import run_query
 df = run_query(
     "sales_by_period.sql",
     get_engine_mssql(),
-    desde=date(2026, 1, 1),
-    hasta=date(2026, 2, 1),
-    ciudades=["Cali", "Neiva"],
+    start=date(2026, 1, 1),
+    end=date(2026, 2, 1),
+    cities=["Cali", "Neiva"],
 )
 ```
 
@@ -249,7 +250,7 @@ malicioso no la reescribe. No uses `.format()` ni f-strings para meter valores e
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| *"Falta 'pyodbc': agrega "mssql"…"* | El grupo está apagado | Agrégalo a `default-groups` y corre `bash init.sh` |
+| *"'pyodbc' is missing: add…"* | El grupo está apagado | Agrégalo a `default-groups` y corre `bash init.sh` |
 | *"Can't open lib 'ODBC Driver 17…'"* | La imagen se construyó sin el driver, o `MSSQL_DRIVER` nombra otro | *Rebuild Container*; deja `MSSQL_DRIVER` vacío |
 | *"Cannot open database …"* sin haber dado base | La base **por defecto** del login no es accesible | `MSSQL_NAME=master` (o una base a la que tengas acceso) |
 | **`IM002`** *"data source name not found"* | Alguien cambió `creator=` por `URL.create()` para SQL Server: sin base cae en modo DSN y descarta el driver | Vuelve a `mssql_connection_string()` + `creator=` en `src/db/connection.py` |
@@ -303,7 +304,7 @@ comprobado). Cada carpeta tiene su propio `README.md` explicando su rol. La din�
 **Se versiona:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
 `uv.lock` cuando exista, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, los `README.md` de cada carpeta.
 
-**No se versiona:** `.venv/`, cachés, `.env`, `output/example/` y el **contenido** de `sandbox/`, salvo sus notebooks. El detalle está en
+**No se versiona:** `.venv/`, cachés, `.env`, `output/example/`, `output/experiments/` (corridas y modelos entrenados) y el **contenido** de `sandbox/`, salvo sus notebooks. El detalle está en
 [`.gitignore`](./.gitignore).
 
 > El `.env` **nunca** se versiona. Usa `.env.example` como referencia y crea tu `.env` local.

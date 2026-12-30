@@ -4,7 +4,7 @@ It uses synthetic data so it runs without files or databases. To start from a re
 change `extract()` and say which one in `SOURCE` (`Path("data/other/sales.xlsx")` or the .sql name):
 
     # file
-    return pd.read_excel("data/other/sales.xlsx", dtype=str)
+    return pd.read_excel("data/other/sales.xlsx", dtype={"sale_id": str})  # identifiers, as text
 
     # database (turn on the engine's group in pyproject.toml)
     return run_query("sales_by_period.sql", get_engine_mssql(), start=..., end=...,

@@ -109,3 +109,19 @@ def test_comments_do_not_count_as_parameters(sales):
     )
     row = run_query("commented.sql", engine, folder=folder, c="Cali")
     assert row.to_dict("records") == [{"id": 3, "t": "-- x"}]
+
+
+def test_a_long_integer_survives_an_empty_value(sales):
+    """Regression: with a NULL in the column, the integer went through float and lost digits."""
+    from src.db.queries import run_query
+    from src.utils.clean_whitespace import strip_whitespace
+    from src.utils.format_variables import format_flt, format_int
+
+    engine, folder = sales
+    big = 2**60 + 1
+    (folder / "big.sql").write_text(f"SELECT {big} AS n, ' a ' AS t UNION ALL SELECT NULL, 'b'")
+    df = strip_whitespace(run_query("big.sql", engine, folder=folder))
+    assert df["n"].dropna().tolist() == [big]
+    assert df["t"].tolist() == ["a", "b"]
+    assert format_int(df, ["n"])["n"].iloc[0] == big
+    assert format_flt(df, ["n"])["n"].iloc[0] == float(big)

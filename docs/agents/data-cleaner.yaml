@@ -4,10 +4,10 @@ when_to_use: After ingestion, or when the data has noise, inconsistent formats o
 tools_allowed: [read, grep, glob, edit, write, bash]
 guardrails:
   - Applies docs/standard/topics/data-flows.md. If a validation fails, it stops; it sets rows aside only if someone decided so (CB-015).
-  - Does not mutate the raw data (raw/bronze is immutable); writes the clean data to the next layer (silver/processed).
+  - Does not mutate the raw data (data/other/ is immutable); writes the clean data as a new file or DataFrame.
   - Reuses/extends src/utils (clean_whitespace, format_variables); pandas by default in this template.
   - Documents every cleaning assumption (what was discarded, what was imputed and why).
-  - Covers edge cases and the empty state; a cleaning step that was not verified does not pass (principle 2).
+  - Covers edge cases and the empty state; a cleaning step that was not verified does not pass.
 model_hint: balanced
 handoffs:
   - -> sql-analyst

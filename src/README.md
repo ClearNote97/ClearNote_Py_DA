@@ -5,6 +5,6 @@ Reusable Python code for the analysis, split by responsibility. `sandbox/` uses 
 | Folder | Role |
 |---|---|
 | `config/` | Reads credentials and parameters from `.env` (one prefix per engine). |
-| `db/` | One **SQLAlchemy** engine per database engine, and `run_query()` for `.sql` files. Only if you use SQL. |
+| `db/` | One **SQLAlchemy** engine per database, and `run_query()` for `.sql` files. Only if you use SQL. |
 | `pipelines/` | The flow: extract → transform → validate → save. |
 | `utils/` | Cleaning, dates, numbers and identifiers on top of **pandas**. |

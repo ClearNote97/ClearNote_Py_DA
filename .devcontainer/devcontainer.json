@@ -43,8 +43,12 @@
       ]
     }
   },
-  // MLflow (optional group) sends usage statistics to its authors unless turned off here
-  "containerEnv": { "MLFLOW_DISABLE_TELEMETRY": "true" },
+  "containerEnv": {
+    // Project root: `from src...` works from any folder, also from sandbox/notebooks/
+    "PYTHONPATH": "${containerWorkspaceFolder}",
+    // MLflow (optional group) sends usage statistics to its authors unless turned off here
+    "MLFLOW_DISABLE_TELEMETRY": "true"
+  },
 
   // 👤 Default user in the container
   "remoteUser": "root",

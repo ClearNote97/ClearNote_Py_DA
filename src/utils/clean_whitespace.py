@@ -17,6 +17,8 @@ def strip_whitespace(df: pd.DataFrame) -> pd.DataFrame:
     - Does the same in text cells.
     - Turns empty strings into NaN and drops completely empty rows.
 
+    A categorical column comes out as text (or as the type of its categories).
+
     Does not modify the original DataFrame.
     """
     df = df.copy()
@@ -28,6 +30,10 @@ def strip_whitespace(df: pd.DataFrame) -> pd.DataFrame:
     repeated = df.columns[df.columns.duplicated()].unique().tolist()
     if repeated:
         raise ValueError(f"Cleaning the names leaves duplicate columns: {repeated}")
+
+    # Categories (parquet, .astype("category")) are cleaned as text
+    for col in df.select_dtypes("category").columns:
+        df[col] = df[col].astype(df[col].cat.categories.dtype)
 
     # Text cells: trim both ends and collapse inner whitespace
     df = df.replace(r"^\s+|\s+$", "", regex=True)

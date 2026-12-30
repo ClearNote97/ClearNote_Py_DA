@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pandas as pd
 import pytest
 
@@ -51,6 +53,17 @@ def test_invalid_date_to_null_warns():
     assert out["x"].isna().tolist() == [False, True]
 
 
+def test_a_two_digit_year_is_rejected():
+    with pytest.raises(ValueError, match="1 of 1"):
+        format_dates(col(["03/04/26"]), ["x"], date_format="%d/%m/%Y")
+
+
+def test_mixed_time_zones_say_which_column():
+    mixed = ["2026-01-05T23:00:00", "2026-01-05T23:00:00Z"]
+    with pytest.raises(ValueError, match="'x'.*time zone"):
+        format_datetime(col(mixed), ["x"], date_format="ISO8601")
+
+
 def test_iso_and_column_that_is_already_a_date():
     out = format_datetime(col(["2026-01-05", "2026-01-05T08:30"]), ["x"], date_format="ISO8601")
     assert out["x"].iloc[1] == pd.Timestamp("2026-01-05 08:30")
@@ -64,7 +77,7 @@ def test_integer_with_empty_values():
     assert out["x"].tolist() == [1, 2, pd.NA]
 
 
-@pytest.mark.parametrize("bad", ["x", "1.5", "", "inf"])
+@pytest.mark.parametrize("bad", ["x", "1.5", "", "inf", "1e3", str(2**63), str(10**20)])
 def test_a_bad_integer_does_not_pass_silently(bad):
     """Regression: with a single bad value, the whole column stayed as text."""
     with pytest.raises(ValueError, match="1 of 2"):
@@ -74,12 +87,24 @@ def test_a_bad_integer_does_not_pass_silently(bad):
     assert out["x"].tolist() == [1, pd.NA]
 
 
-@pytest.mark.parametrize("rest", [[], [None], ["x"]])
+@pytest.mark.parametrize("rest", [[], [None], ["2.0"], ["x"], ["1.5"]])
 def test_long_integer_keeps_all_digits(rest):
     big = 2**60 + 1
-    with pytest.warns(UserWarning) if rest == ["x"] else _no_warnings():
+    with pytest.warns(UserWarning) if rest in (["x"], ["1.5"]) else _no_warnings():
         out = format_int(col([str(big), *rest]), ["x"], errors="null")
     assert out["x"].iloc[0] == big
+
+
+def test_an_integer_that_does_not_fit_is_rejected():
+    """Regression: 2**63 came out negative, with no error."""
+    with pytest.raises(ValueError, match="'x': 1 of 1"):
+        format_int(col([2.0**63]), ["x"])
+
+
+def test_what_is_already_a_number_ignores_the_decimal_mark():
+    """Regression: an Excel cell with 1.125 became 1125 if the column also had text."""
+    out = format_flt(col([1.125, "2,5", Decimal("12.345"), 3]), ["x"], decimal=",")
+    assert out["x"].tolist() == [1.125, 2.5, 12.345, 3.0]
 
 
 def test_decimal_with_comma():
@@ -124,6 +149,13 @@ def test_does_not_modify_the_original(func, kw):
     copy = df.copy()
     func(df, ["x"], **kw)
     pd.testing.assert_frame_equal(df, copy)
+
+
+def test_column_names_that_are_numbers_or_repeated():
+    out = format_int(pd.DataFrame([["1", "2"]]), [0])
+    assert out[0].tolist() == [1]
+    with pytest.raises(ValueError, match="repeated"):
+        format_int(pd.DataFrame([["1", "2"]], columns=["x", "x"]), ["x"])
 
 
 def test_invalid_errors_option():

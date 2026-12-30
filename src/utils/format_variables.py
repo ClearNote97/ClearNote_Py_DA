@@ -42,7 +42,13 @@ def _convert(
     missing = [c for c in columns if c not in df.columns]
     if missing:
         raise KeyError(f"Columns that do not exist: {missing}. Available: {list(df.columns)}")
-    return df.assign(**{c: func(df[c]) for c in columns})
+    repeated = [c for c in columns if (df.columns == c).sum() > 1]
+    if repeated:
+        raise ValueError(f"Columns repeated in the DataFrame: {repeated}. Rename them first")
+    out = df.copy()
+    for c in columns:
+        out[c] = func(df[c])
+    return out
 
 
 def _to_datetime(
@@ -73,7 +79,15 @@ def _to_datetime(
                 f"Column '{series.name}': set date_format. Without it, 03/04/2026 can be read "
                 'as 3 April or as 4 March. Examples: "%d/%m/%Y", "%Y-%m-%d", "ISO8601"'
             )
-        dates = pd.to_datetime(series, format=date_format, errors="coerce")
+        try:
+            dates = pd.to_datetime(series, format=date_format, errors="coerce")
+        except ValueError as e:
+            if "timezone" not in str(e):
+                raise
+            raise ValueError(
+                f"Column '{series.name}': it mixes dates with different time zone, or with and "
+                "without one. Convert them to a single one before formatting"
+            ) from e
 
     _report(series, dates.isna() & series.notna(), "date", errors)
     return dates
@@ -112,40 +126,42 @@ def format_datetime(
     return _convert(df, columns, lambda s: _to_datetime(s, date_format, timestamp_unit, errors))
 
 
-def _to_number(series: pd.Series, decimal: Decimal, target: str, errors: Errors) -> pd.Series:
+def _to_text(series: pd.Series, decimal: Decimal) -> pd.Series:
+    """The values as text with a decimal point (empty if the format does not fit)."""
     if decimal not in (".", ","):
         raise ValueError('decimal must be "." or ","')
-    if pd.api.types.is_numeric_dtype(series):
-        return series
     text = series.astype("string").str.strip()
     if decimal == ",":
         # 1.234.567,89 → 1234567.89. Dots are removed only as thousands separators: "1.5" is not 15.
         valid = text.str.fullmatch(r"[+-]?(\d+|\d{1,3}(\.\d{3})+)(,\d+)?").fillna(False)
         cleaned = text.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
-        text = cleaned.where(valid)
-    bad = pd.to_numeric(text, errors="coerce").isna() & series.notna()
-    _report(series, bad, target, errors)
-    # Second pass with valid values only: a long integer must not go through float (loses digits)
-    return pd.to_numeric(text.mask(bad), dtype_backend="numpy_nullable")
+        # A cell that is already a number (mixed Excel column) does not follow the rule of the texts
+        is_text = series.astype(object).map(lambda v: isinstance(v, str)).astype(bool)
+        text = text.where(~is_text, cleaned.where(valid))
+    return text
 
 
 def format_int(
     df: pd.DataFrame, columns: list[str], decimal: Decimal = ".", errors: Errors = "error"
 ) -> pd.DataFrame:
-    """Converts columns to a **nullable** integer (`Int64`). A value with decimals does not convert.
+    """Converts columns to a **nullable** integer (`Int64`). A value with decimals does not convert,
+    nor does one that does not fit in 64 bits.
 
     Identifiers (ID numbers, codes) are text: don't pass them through here.
     """
 
     def convert(series: pd.Series) -> pd.Series:
-        number = _to_number(series, decimal, "integer", errors)
-        if pd.api.types.is_float_dtype(number):
-            values = number.to_numpy(dtype="float64", na_value=np.nan)
-            is_whole = np.isfinite(values) & (np.floor(values) == values)
-            bad = pd.Series(~is_whole, index=series.index) & number.notna()
-            _report(series, bad, "integer", errors)
-            number = number.mask(bad)
-        return number.astype("Int64")
+        if pd.api.types.is_numeric_dtype(series):
+            values = [None if pd.isna(v) or v % 1 != 0 else int(v) for v in series]
+        else:
+            # Never through float: a long integer would lose digits. "2.0" is an integer; "1.5" is not.
+            text = _to_text(series, decimal).str.replace(r"\.0*$", "", regex=True)
+            whole = text.str.fullmatch(r"[+-]?\d+").fillna(False)
+            values = [int(v) if ok else None for v, ok in zip(text, whole, strict=True)]
+        values = [v if v is not None and -(2**63) <= v < 2**63 else None for v in values]
+        number = pd.Series(values, index=series.index, name=series.name, dtype="Int64")
+        _report(series, number.isna() & series.notna(), "integer", errors)
+        return number
 
     return _convert(df, columns, convert)
 
@@ -159,7 +175,10 @@ def format_flt(
     """
 
     def convert(series: pd.Series) -> pd.Series:
-        number = _to_number(series, decimal, "decimal", errors)
+        number = series
+        if not pd.api.types.is_numeric_dtype(series):
+            number = pd.to_numeric(_to_text(series, decimal), errors="coerce")
+            _report(series, number.isna() & series.notna(), "decimal", errors)
         return pd.Series(
             number.to_numpy(dtype="float64", na_value=np.nan), index=series.index, name=series.name
         )

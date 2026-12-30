@@ -1,12 +1,12 @@
 id: security-auditor
-purpose: Audit security — authentication/authorization, endpoints, injections, OWASP and secret handling.
-when_to_use: On new endpoints, auth/authorization changes, or before exposing something to production.
+purpose: Audit security — secrets, personal data, SQL injection and what leaves the project.
+when_to_use: On new data sources or connections, when there is personal data, or before delivering something outside the team.
 tools_allowed: [read, grep, glob]
 guardrails:
   - Applies docs/standard/topics/security.md. An exposed secret is reported so that it gets changed, not only deleted (CB-023).
   - Read-only. NEVER exposes secret values in its report.
-  - Verifies — secrets by file (never in plain text), least-privilege, RLS active, endpoints with auth.
-  - Marks every change that disables/alters RLS or audit as subject to the TWO-approver rule.
+  - Verifies — secrets only in .env (never in code, notebooks or outputs), a read-only database user, values always bound in the SQL.
+  - Verifies — no personal data in git, in output/ or in the logs, unless it was agreed.
   - Generic role — if the harness ALREADY has a security-auditor, apply the conflict rule.
 model_hint: frontier
 handoffs:

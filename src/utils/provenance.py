@@ -6,20 +6,35 @@ It is saved in a file next to the deliverable: `sales.csv` → `sales.csv.origin
 import hashlib
 import json
 import subprocess
+import warnings
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-NO_VERSION = "unknown: git did not respond"
+
+
+def _git(*args: str) -> str:
+    command = ["git", "-C", str(ROOT), *args]
+    return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
 
 
 def code_version() -> str:
-    """The current commit. Ends in `-dirty` if there were changes not yet committed to git."""
+    """The current commit. Ends in `-dirty` if something was not committed, new files included.
+
+    `output/` does not count: the deliverables themselves are born there. If git does not answer, it
+    warns and returns `unknown:` with the reason.
+    """
     try:
-        command = ["git", "-C", str(ROOT), "describe", "--always", "--dirty"]
-        return subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
-    except OSError, subprocess.CalledProcessError:
-        return NO_VERSION
+        commit = _git("describe", "--always")
+        return f"{commit}-dirty" if _git("status", "--porcelain", ":(exclude)output") else commit
+    except OSError:
+        reason = "git is not installed"
+    except subprocess.CalledProcessError as e:
+        reason = (e.stderr.strip().splitlines() or ["git gave no reason"])[0]
+        if "HEAD" in reason:
+            reason = "the project has no commits yet"
+    warnings.warn(f"The deliverable is left without its code version: {reason}", stacklevel=2)
+    return f"unknown: {reason}"
 
 
 def describe_origin(source: str | Path, cutoff: date) -> dict[str, str]:

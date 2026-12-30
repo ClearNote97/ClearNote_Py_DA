@@ -66,7 +66,8 @@ done
 
 if [ -n "$PY" ]; then
   # ast.parse does not write __pycache__ (py_compile does).
-  if out="$(find src scripts sandbox/notebooks tests -name '*.py' -print0 2>/dev/null | xargs -0 "$PY" -c '
+  dirs=(); for d in src scripts sandbox/notebooks tests; do [ -d "$d" ] && dirs+=("$d"); done
+  if out="$(find "${dirs[@]}" -name '*.py' -print0 | xargs -0 "$PY" -c '
 import ast, sys
 for f in sys.argv[1:]:
     try:

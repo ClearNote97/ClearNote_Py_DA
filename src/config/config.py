@@ -17,7 +17,10 @@ def _text(name: str) -> str | None:
 
 def _int(name: str) -> int | None:
     value = _text(name)
-    return int(value) if value else None
+    try:
+        return int(value) if value else None
+    except ValueError:
+        raise ValueError(f"{name} in .env must be a number, without spaces or letters") from None
 
 
 # === SQL Server (group "mssql") ===

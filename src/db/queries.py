@@ -39,7 +39,11 @@ def _escape_comment_markers(sql: str) -> str:
 def run_query(
     file: str, engine: Engine | Connection, *, folder: Path = SQL_FOLDER, **params: Any
 ) -> pd.DataFrame:
-    """Reads `data/sql/<file>` and runs it. A list, tuple or set works for `IN :name`."""
+    """Reads `data/sql/<file>` and runs it. A list, tuple or set works for `IN :name`.
+
+    Integers with empty values stay integers (`Int64`). A NUMERIC/DECIMAL column arrives as float and
+    loses digits after the 15th: if it is an identifier, convert it to text in the SQL (`CAST`).
+    """
     import sqlalchemy as sa
 
     statement = sa.text(_escape_comment_markers((folder / file).read_text(encoding="utf-8")))
@@ -54,4 +58,6 @@ def run_query(
     lists = {k: list(v) for k, v in params.items() if isinstance(v, list | tuple | set)}
     if lists:
         statement = statement.bindparams(*(sa.bindparam(k, expanding=True) for k in lists))
-    return pd.read_sql(statement, engine, params={**params, **lists})
+    return pd.read_sql(
+        statement, engine, params={**params, **lists}, dtype_backend="numpy_nullable"
+    )
