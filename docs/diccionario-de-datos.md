@@ -48,6 +48,9 @@
 **Si cambia:** «se corrige» reemplaza un error; «se conserva» guarda la versión anterior con sus fechas, porque alguien
 preguntará por el pasado ([CB-019](./estandar/reglas/CB-019.md)).
 
+**Datos personales:** en la descripción se dice para qué se usa y cuándo se borra; sin un para qué, no entra
+([CB-024](./estandar/reglas/CB-024.md)).
+
 > _Las filas de arriba son un ejemplo ilustrativo. Reemplázalas por las variables reales del dataset._
 
 ---
