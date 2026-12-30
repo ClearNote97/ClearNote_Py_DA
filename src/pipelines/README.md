@@ -1,6 +1,7 @@
 # src/pipelines — Flujos de datos
 
-Extraer (archivo o `consultar()`) → transformar (`utils/`) → validar → guardar en `output/`.
+Extraer (archivo o `consultar()`) → transformar (`utils/`) → validar → aplicar la fecha de corte → guardar en `output/`, con su
+origen al lado.
 `main_pipeline.py` es un **ejemplo que corre** con datos sintéticos: reemplázalo por el tuyo.
 Lo estable vive aquí; el tanteo, en `sandbox/`.
 

@@ -133,6 +133,9 @@ y pruebas). **No corras `pip install` a mano.** Puedes repetir el chequeo con `b
 uv run python -m scripts.run_pipeline     # → output/ejemplo/ventas_por_mes.csv
 ```
 
+Al lado queda `ventas_por_mes.csv.origen.json`, que dice de qué insumo, fecha de corte, corrida y versión del código salió.
+Con `--corte 2026-02-28` se corre hasta otra fecha.
+
 > **Al empezar lo tuyo**, reemplaza `src/pipelines/main_pipeline.py` y borra `tests/test_pipeline.py`,
 > `tests/test_sql_real.py`, `data/sql/ventas_por_periodo.sql` y el job `todos-los-grupos` de
 > `.github/workflows/pruebas.yml`: son el ejemplo.

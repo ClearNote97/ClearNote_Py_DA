@@ -5,4 +5,4 @@
 - Es sagrado: **nada entra aquí sin pasar el gate** — `tests/` (pytest) para lo computacional, tu **revisión** para lo escrito/visual.
 - Último eslabón del flujo **`sandbox/` → `tests/` → `output/`**.
 - Cada entregable **dice de dónde salió**: insumo, fecha de corte, momento de la corrida y versión del código
-  ([CB-017](../docs/estandar/reglas/CB-017.md)).
+  ([CB-017](../docs/estandar/reglas/CB-017.md)). Lo hace `src/utils/procedencia.py`; el `.origen.json` viaja con el entregable.
