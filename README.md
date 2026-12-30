@@ -267,14 +267,14 @@ Si el motor solo se alcanza por un **túnel SSH**, ver [`tunel-ssh.md`](./docs/c
 │   └── sql/            # catálogo de consultas .sql (si usas SQL)
 ├── assets/             # lo visual del proyecto: marca · imagenes · iconos · fuentes · diagramas
 ├── docs/               # documentación: bitácora de decisiones, diccionario de datos, informes de auditoría
+│   ├── agentes/        #   roster de agentes de IA, agnóstico de herramienta · juntas de auditoría
 │   ├── contrato/       #   cómo trabajamos, por temas (el inicio es README_AGENTS.md)
 │   └── estandar/       #   buenas prácticas con su fuente: INICIO.md → tema → regla (se abre solo lo necesario)
-├── notebooks/          # exploración y prototipado (.ipynb)
 ├── sandbox/            # experimentos desechables — su contenido NO se versiona
+│   └── notebooks/      #   exploración que se conserva: estos sí van a git
 ├── tests/              # verificación formal (pytest) — el gate
 ├── output/             # entregable final, ya verificado
 ├── scripts/            # run_pipeline.py (entrada del pipeline) · smoke-test.sh (salud del proyecto)
-├── spec_agents/        # roster de agentes de IA, agnóstico de herramienta · juntas de auditoría
 ├── src/                # código reutilizable
 │   ├── config/         # lee el .env
 │   ├── db/             # conexión por motor y consultar() (si usas SQL)
@@ -299,7 +299,7 @@ comprobado). Cada carpeta tiene su propio `README.md` explicando su rol. La din�
 **Se versiona:** `README.md`, `README_AGENTS.md`, `.devcontainer/*`, `pyproject.toml`,
 `uv.lock` cuando exista, `data/sql/*.sql`, `docs/`, `tests/`, `output/`, los `README.md` de cada carpeta.
 
-**No se versiona:** `.venv/`, cachés, `.env`, el **contenido** de `sandbox/` y `output/ejemplo/`. El detalle está en
+**No se versiona:** `.venv/`, cachés, `.env`, `output/ejemplo/` y el **contenido** de `sandbox/`, salvo sus notebooks. El detalle está en
 [`.gitignore`](./.gitignore).
 
 > El `.env` **nunca** se versiona. Usa `.env.example` como referencia y crea tu `.env` local.

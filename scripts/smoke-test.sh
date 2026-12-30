@@ -66,7 +66,7 @@ done
 
 if [ -n "$PY" ]; then
   # ast.parse no escribe __pycache__ (py_compile sí).
-  if out="$(find src scripts notebooks tests -name '*.py' -print0 2>/dev/null | xargs -0 "$PY" -c '
+  if out="$(find src scripts sandbox/notebooks tests -name '*.py' -print0 2>/dev/null | xargs -0 "$PY" -c '
 import ast, sys
 for f in sys.argv[1:]:
     try:

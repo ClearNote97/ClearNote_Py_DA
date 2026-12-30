@@ -3,9 +3,10 @@ __pycache__/
 *.pyc
 .venv/
 
-# sandbox/: la carpeta y su README viajan; el contenido (experimentos) no se versiona
+# sandbox/: el contenido (experimentos) no se versiona, salvo su README y los notebooks
 sandbox/*
 !sandbox/README.md
+!sandbox/notebooks/
 
 # Salida del pipeline de ejemplo
 output/ejemplo/

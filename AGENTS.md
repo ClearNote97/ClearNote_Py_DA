@@ -45,8 +45,8 @@ ni importes algo de un grupo apagado: propón encenderlo y espera el visto bueno
 
 ## Roster de agentes
 
-Declarado de forma agnóstica en **[`spec_agents/`](./spec_agents/)**. Si vas a trabajar con subagentes, materialízalos
-según `spec_agents/README.md`; si ya existe uno para ese rol, **pregunta** antes de crearlo.
+Declarado de forma agnóstica en **[`docs/agentes/`](./docs/agentes/)**. Si vas a trabajar con subagentes, materialízalos
+según `docs/agentes/README.md`; si ya existe uno para ese rol, **pregunta** antes de crearlo.
 
 ## Cómo correr (dentro del contenedor)
 

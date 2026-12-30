@@ -10,6 +10,7 @@ Documentación del proyecto, legible para tus yos futuros y para el agente (Clau
 - **Glosario**, si el proyecto tiene términos propios: va al inicio del diccionario de datos.
 - [`contrato/`](./contrato/README.md) — cómo trabajamos, por temas. El inicio es [`README_AGENTS.md`](../README_AGENTS.md).
 - [`estandar/`](./estandar/INICIO.md) — buenas prácticas con su fuente. Como `contrato/`, da reglas y es copia idéntica.
+- [`agentes/`](./agentes/README.md) — los agentes de IA que usa el proyecto y las juntas de auditoría.
 - [`audit/`](./audit/) — informes de las juntas de auditoría.
 
 **Notas:**

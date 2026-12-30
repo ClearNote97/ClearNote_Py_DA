@@ -1,4 +1,4 @@
-# spec_agents/ — Roster de agentes (spec-driven, agnóstico de herramienta)
+# docs/agentes/ — Roster de agentes (spec-driven, agnóstico de herramienta)
 
 > **Adaptado a plantilla de DATOS (propagado desde `ClearNote_Dev`).** Aquí **domina la familia de datos**
 > (+ investigación); el núcleo de app (backend/frontend/migration/spec-author/gobernanza) **no aplica** y se
@@ -11,12 +11,12 @@ Declara, **una sola vez y de forma agnóstica, QUÉ agentes de IA necesita este 
 usan, qué herramientas pueden tocar, sus límites y el **nivel** de modelo. El agente que esté en sesión
 (Claude Code / Helix **o** OpenCode) **lee este spec y materializa** su config nativo.
 
-> **Es SDD aplicado a los agentes.** `spec_agents/` es **prescriptivo** (la fuente de verdad); los configs
+> **Es SDD aplicado a los agentes.** `docs/agentes/` es **prescriptivo** (la fuente de verdad); los configs
 > nativos (`.claude/agents/*.md`, `.opencode/agent/*.yaml`) son su **implementación**. Si divergen, el
 > config está mal → se regenera desde aquí.
 
 ```
-   spec_agents/*.yaml  ──"materializar"──►  .claude/agents/*.md    (Claude Code / Helix)
+   docs/agentes/*.yaml  ──"materializar"──►  .claude/agents/*.md    (Claude Code / Helix)
    (agnóstico)                          └►  .opencode/agent/*.yaml (OpenCode)
 ```
 

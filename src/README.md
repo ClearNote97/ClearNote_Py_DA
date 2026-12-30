@@ -1,6 +1,6 @@
 # src/ — Código del proyecto
 
-Código Python reutilizable del análisis, separado por responsabilidad. Los notebooks y `sandbox/` consumen esto.
+Código Python reutilizable del análisis, separado por responsabilidad. `sandbox/` consume esto.
 
 | Carpeta | Rol |
 |---|---|
