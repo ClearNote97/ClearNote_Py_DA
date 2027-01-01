@@ -32,8 +32,9 @@ toolchain del proyecto en tu máquina.
 Oracle, visualización, estadística, machine learning— viene listo pero **apagado**. Enciendes lo que uses
 en [una línea](#%EF%B8%8F-enciende-solo-lo-que-uses); lo demás no se instala.
 
-Dos principios la orientan: **«Claridad es Cariño»** (lo que se entrega se entiende a la primera) e
-**hipermodularidad** (piezas pequeñas, de un solo propósito, con su prueba). Están en
+Tres principios la orientan: **«Claridad es Cariño»** (lo que se entrega se entiende a la primera),
+**hipermodularidad** (piezas pequeñas, de un solo propósito, con su prueba) y **«Espera lo mejor y prepárate para lo peor»**
+(lo de todos los días es fácil, y cada falla cubierta se prueba provocándola). Están en
 [`principles.md`](./docs/contract/principles.md). El detalle de cómo aplicarlos,
 con la fuente de cada regla, está en [`docs/standard/`](./docs/standard/START.md).
 

@@ -8,7 +8,7 @@ The roles are materialized from [`board-auditor.yaml`](./board-auditor.yaml) and
 
 | Board | Lenses (one expert for each) |
 |---|---|
-| **Calculation** (how it is made) | Data provenance and quality · Method and statistics · Code and reproducibility · Privacy and secrets · **"Claridad es Cariño"** (*Clarity is Care*) |
+| **Calculation** (how it is made) | Data provenance and quality · Method and statistics · Code, reproducibility and what happens when something fails · Privacy and secrets · **"Claridad es Cariño"** (*Clarity is Care*) |
 | **Delivery** (what the person receives) | Every conclusion has support · Figures with context · Honest and readable charts · First read by someone who does not know the subject · **Claridad es Cariño** |
 
 A lens that does not apply is left out, and the report says which one and why. In the next audit it is a good idea to change
@@ -30,7 +30,7 @@ some of them: new angles find what the usual ones do not see.
 | 2. Debate | Each one reads their board and confirms, corrects or withdraws | It is compared with step 1: no finding is lost without saying so. If two are merged, whoever receives it confirms |
 | 3. Truth | The first conciliator checks every finding against the code or the data, and reproduces the three most severe ones | Mark: confirmed, partly true or refuted |
 | 4. Value | The second one orders by what the person using the product feels | First what is false today; new controls, last |
-| 5. Doctrine | The third one reviews against the two principles and your decisions, and writes the synthesis | Keeps the citations to decisions |
+| 5. Doctrine | The third one reviews against the three principles and your decisions, and writes the synthesis | Keeps the citations to decisions |
 
 **Rules that prevent the known mistakes**
 

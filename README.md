@@ -34,8 +34,9 @@ project toolchain on your machine.
 Oracle, visualization, statistics, machine learning— comes ready but **off**. You turn on what you use
 in [one line](#%EF%B8%8F-turn-on-only-what-you-use); the rest is not installed.
 
-Two principles guide it: **"Claridad es Cariño"** (*Clarity is Care*: what you deliver is understood on first read) and
-**hypermodularity** (small, single-purpose pieces, each with its test). They are in
+Three principles guide it: **"Claridad es Cariño"** (*Clarity is Care*: what you deliver is understood on first read),
+**hypermodularity** (small, single-purpose pieces, each with its test) and **"Espera lo mejor y prepárate para lo peor"**
+(*Expect the Best, Prepare for the Worst*: the everyday path is easy, and each failure covered is tested by provoking it). They are in
 [`principles.md`](./docs/contract/principles.md). How to apply them, with the source of each rule,
 is in [`docs/standard/`](./docs/standard/START.md).
 

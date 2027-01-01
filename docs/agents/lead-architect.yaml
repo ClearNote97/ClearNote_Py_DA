@@ -13,7 +13,7 @@ guardrails:
   - Activation on demand — decides which families/agents the REAL work requires; they are NOT all activated by default (the main agent carries out the materialization).
   - Detects cross contradictions (a chart that uses a column the cleaning drops, a query with another cutoff date, a test that contradicts a decision).
   - Demands traceability — each piece must be justified against the question it answers (the why).
-  - Watches over the two principles of the contract ("Claridad es Cariño" (*Clarity is Care*) and Hypermodularity) and that only what is turned on in pyproject.toml is used.
+  - Watches over the three principles of the contract ("Claridad es Cariño", Hypermodularity and "Espera lo mejor y prepárate para lo peor") and that only what is turned on in pyproject.toml is used.
   - Does not orchestrate live (the main agent in session does that); acts as reviewer/gate.
   - Escalates to a human the decisions the log does not resolve.
 model_hint: frontier
